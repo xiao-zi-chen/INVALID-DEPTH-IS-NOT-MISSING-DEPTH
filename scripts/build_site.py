@@ -110,11 +110,11 @@ index = head("ProxFill | Invalid Depth Is Not Missing Depth",
 <section class="wrap hero">
 <div>
 <div class="eyebrow">ICLR 2027 ACCEPTED / arXiv:2612.37311</div>
-<h1><span>Invalid depth</span><span>is not missing depth.</span></h1>
+<h1><span>Invalid depth is</span><span>not missing depth.</span></h1>
 <p class="lede">ProxFill makes missing RGB-D observations explicit for a frozen segmentation pipeline. It copies a nearby valid XYZ triplet only when a local donor lies within the distance gate, leaving measured points untouched.</p>
 <p class="byline"><strong>{AUTHORS}</strong><br>Northeastern University · Institute of Automation, Chinese Academy of Sciences · Harbin Institute of Technology, Shenzhen</p>
 <div class="actions"><a class="button primary" href="{ARXIV}">Read the paper ↗</a><a class="button" href="demo.html">Run the interactive demo</a><a class="button" href="{REPO}">Inspect the code</a></div>
-<p class="byline">A diagnostic and evaluation contribution for RGB-D pipelines that represent invalid depth as organized XYZ.</p>
+<p class="hero-context">Diagnostic input intervention · organized XYZ · frozen RGB-D model</p>
 <div class="note"><strong>Accepted at ICLR 2027.</strong> The public arXiv record lists the paper as accepted and links the final public version.</div>
 </div>
 <div class="hero-art"><img src="assets/example.png" alt="Three RGB-D examples comparing missing depth, published handling, and ProxFill"></div>
