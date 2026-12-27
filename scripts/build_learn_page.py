@@ -144,4 +144,3 @@ update();
 """
 (SITE/"learn.html").write_text(page+foot(),encoding="utf8")
 print("Wrote", SITE/"learn.html")
-
