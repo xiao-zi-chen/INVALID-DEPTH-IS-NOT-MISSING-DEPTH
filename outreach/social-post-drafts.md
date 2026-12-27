@@ -4,18 +4,18 @@ This folder contains truthful, reusable drafts for sharing **Invalid Depth Is No
 
 ## Canonical links
 
-- Project site: https://xiao-zi-chen.github.io/ProxFill/
+- Project site: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
 - arXiv: https://arxiv.org/abs/2612.37311
 - Code: https://github.com/xiao-zi-chen/ProxFill
-- Interactive demo: https://xiao-zi-chen.github.io/ProxFill/demo.html
-- Short video: https://xiao-zi-chen.github.io/ProxFill/assets/proxfill-demo.mp4
+- Interactive demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/demo.html
+- Short video: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4
 
 ## X / Twitter single post
 
 > We released **ProxFill: Invalid Depth Is Not Missing Depth** (ICLR 2027). The paper shows how encoding invalid RGB-D as XYZ=(0,0,0) can confound frozen unseen-object segmentation pipelines, and evaluates a training-free local XYZ intervention.
 >
 > Paper: https://arxiv.org/abs/2612.37311
-> Code + demo: https://xiao-zi-chen.github.io/ProxFill/
+> Code + demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
 >
 > #RGBD #ComputerVision #3DVision
 
@@ -29,7 +29,7 @@ This folder contains truthful, reusable drafts for sharing **Invalid Depth Is No
 ## Short Chinese post
 
 > 我们发布了 ICLR 2027 论文《Invalid Depth Is Not Missing Depth》。论文分析 RGB-D 管线把无效深度编码为 XYZ=(0,0,0) 时产生的输入表示混淆，并提出无需训练的局部 XYZ 处理。项目主页、交互演示、结果查看器和复现脚本均已公开：
-> https://xiao-zi-chen.github.io/ProxFill/
+> https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
 
 ## Media alt text
 

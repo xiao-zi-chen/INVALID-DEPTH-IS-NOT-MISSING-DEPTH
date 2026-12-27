@@ -10,7 +10,7 @@ ARXIV = "https://arxiv.org/abs/2612.37311"
 PDF = "https://arxiv.org/pdf/2612.37311"
 REPO = "https://github.com/xiao-zi-chen/ProxFill"
 OPENREVIEW = "https://openreview.net/forum?id=VBuqRJIIHa"
-BASE = "https://xiao-zi-chen.github.io/ProxFill/"
+BASE = "https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/"
 AUTHORS = "Yucheng Xiao, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, and Jiaheng Chen"
 
 def head(title, description, path="", schema=None):

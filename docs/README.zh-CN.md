@@ -13,7 +13,7 @@
 
 <sup>*</sup> 通讯作者　Jiaheng Chen
 
-[**项目主页**](https://xiao-zi-chen.github.io/ProxFill/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**英文 PDF**](https://arxiv.org/pdf/2612.37311)　·　[OpenReview](https://openreview.net/forum?id=VBuqRJIIHa)　·　[交互演示下载](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/index.html)　·　[逐帧结果下载](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/results.html)　·　[English](../README.md)
+[**项目主页**](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**英文 PDF**](https://arxiv.org/pdf/2612.37311)　·　[OpenReview](https://openreview.net/forum?id=VBuqRJIIHa)　·　[交互演示下载](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/index.html)　·　[逐帧结果下载](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/results.html)　·　[English](../README.md)
 
 </div>
 

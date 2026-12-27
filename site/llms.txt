@@ -13,12 +13,12 @@
 
 ## Project
 
-- Project page: https://xiao-zi-chen.github.io/ProxFill/
+- Project page: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
 - Code: https://github.com/xiao-zi-chen/ProxFill
-- Method: https://xiao-zi-chen.github.io/ProxFill/method.html
-- Results: https://xiao-zi-chen.github.io/ProxFill/results.html
-- Interactive demo: https://xiao-zi-chen.github.io/ProxFill/demo.html
-- Citation: https://xiao-zi-chen.github.io/ProxFill/citation.html
+- Method: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/method.html
+- Results: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/results.html
+- Interactive demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/demo.html
+- Citation: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/citation.html
 
 ## Summary
 
