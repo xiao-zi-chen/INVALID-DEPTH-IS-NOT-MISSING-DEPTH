@@ -54,7 +54,7 @@ def head(title, description, path="", schema=None):
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
 <meta name="twitter:image" content="{BASE}assets/example.png">
-<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/site.css?v=20261227b">
 {schema_tag}
 </head>
 <body>
