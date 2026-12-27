@@ -1,0 +1,21 @@
+cff-version: 1.2.0
+title: "Invalid Depth Is Not Missing Depth"
+message: "If this paper or the ProxFill companion demo is useful, please cite the paper."
+type: article
+authors:
+  - family-names: Xiao
+    given-names: Yucheng
+  - family-names: Zhang
+    given-names: Tinghe
+  - family-names: Xiang
+    given-names: Haojia
+  - family-names: Chen
+    given-names: Shilei
+  - family-names: Li
+    given-names: Jiaxing
+  - family-names: Chen
+    given-names: Jiaheng
+date-released: 2026-12-22
+doi: 10.48550/arXiv.2612.37311
+url: https://arxiv.org/abs/2612.37311
+repository-code: https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH

@@ -22,13 +22,15 @@
 
 **What does a segmentation model see when a depth camera returns nothing?** Some RGB-D loaders write missing points at the camera origin. ProxFill copies a nearby valid XYZ triplet into a missing pixel only if the donor falls within a pixel radius. It leaves measured points untouched. The operation needs no RGB, training or new model parameters.
 
+**Search keywords** | ProxFill | invalid depth | missing depth | RGB-D perception | organized XYZ point clouds | depth completion | depth inpainting | unseen-object instance segmentation | missing-depth corruption | sensor-calibrated robustness | frozen checkpoints | local image-geometry correspondence | ToF | LiDAR | 3D vision.
+
 <img src="docs/assets/example.png" width="100%" alt="Three OSD frames. RGB, missing depth highlighted in orange, ground truth, original UCN segmentation and ProxFill. The last column separates objects that the baseline merged.">
 
 *Figure 1. Three selected OSD frames with 10% requested removal. Both columns of predictions use the same UCN weights. For all 111 native frames, see [Table 4](#what-changes).*
 
 ## Concrete case video
 
-[![Open the 15-second OSD case demo](site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
+[![Open the 37.5-second OSD case demo](site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
 
 The video follows one real OSD learn21 window. It contrasts zero XYZ encoding with ProxFill at `tau=8` px, shows the measured donor coordinates and the out-of-gate target, and ends with the frozen-UCN qualitative case. [Watch in the project site](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4) or [download the MP4 from this repository](site/assets/proxfill-demo.mp4). The generation script is [`scripts/build_demo_video.py`](scripts/build_demo_video.py).
 

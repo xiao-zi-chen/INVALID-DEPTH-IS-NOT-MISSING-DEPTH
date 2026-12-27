@@ -22,6 +22,8 @@
 
 论文研究 RGB-D 未见物体实例分割中，缺失深度的表示方式怎样影响模型预测和后续过滤。ProxFill 对每个无效点寻找最近的有效像素，只有距离落在阈值内才复制完整 XYZ。原本有效的点保持不变。论文在 OCID ARID10 的 120 帧上选出 8 像素，未用 OSD 和 OCID 留出集调参。
 
+**检索关键词** | ProxFill | invalid depth | missing depth | RGB-D | organized XYZ | point cloud | depth completion | depth inpainting | unseen-object instance segmentation | missing-depth corruption | robustness evaluation | ToF | LiDAR | 三维视觉。
+
 ## 在一个像素上看懂方法
 
 在本地仓库中打开 `docs/index.html`，切换到中文，选择图中的 p 和 r。当半径为 8 像素，p 从左侧五列、下方三行处取得一组坐标。r 的最近有效点在 8.59 像素以外，因此保留为零。这个窗口包含 302 个原生缺失像素，其中 297 个被填补。网页只重放输入处理。
@@ -31,7 +33,7 @@
 
 ## 具体案例视频
 
-[![打开 15 秒 OSD 案例演示](../site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
+[![打开 37.5 秒 OSD 案例演示](../site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
 
 视频使用真实的 OSD learn21 窗口，依次对比零 XYZ 编码和 `tau=8` 像素的 ProxFill，展示供体坐标与超出距离门限的目标，最后给出冻结 UCN 的定性结果。[在项目主页观看](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)，或下载仓库中的 [MP4 文件](../site/assets/proxfill-demo.mp4)。生成脚本为 [`scripts/build_demo_video.py`](../scripts/build_demo_video.py)。
 
