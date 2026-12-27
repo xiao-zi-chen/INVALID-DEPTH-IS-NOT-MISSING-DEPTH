@@ -6,7 +6,7 @@ This folder contains truthful, reusable drafts for sharing **Invalid Depth Is No
 
 - Project site: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
 - arXiv: https://arxiv.org/abs/2612.37311
-- Code: https://github.com/xiao-zi-chen/ProxFill
+- Code: https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH
 - Interactive demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/demo.html
 - Short video: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4
 
@@ -24,7 +24,7 @@ This folder contains truthful, reusable drafts for sharing **Invalid Depth Is No
 1. Invalid depth is not a measurement of zero. We study the input convention used by common RGB-D unseen object instance segmentation pipelines and its effect on robustness evaluation.
 2. ProxFill copies one nearby valid XYZ triplet into an invalid pixel within a distance gate. It is post-acquisition, training-free, and leaves measured points untouched.
 3. The project includes fixed-checkpoint controls, structured missing-depth corruption, an interactive Figure 3 replay, an offline paired viewer, and an auditable reproduction script.
-4. Read the paper and inspect the code: https://arxiv.org/abs/2612.37311 · https://github.com/xiao-zi-chen/ProxFill
+4. Read the paper and inspect the code: https://arxiv.org/abs/2612.37311 · https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH
 
 ## Short Chinese post
 

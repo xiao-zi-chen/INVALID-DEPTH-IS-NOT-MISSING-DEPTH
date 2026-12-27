@@ -14,7 +14,7 @@
 ## Project
 
 - Project page: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
-- Code: https://github.com/xiao-zi-chen/ProxFill
+- Code: https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH
 - Method: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/method.html
 - Results: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/results.html
 - Interactive demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/demo.html

@@ -13,7 +13,7 @@
 
 <sup>*</sup> Corresponding author · Jiaheng Chen
 
-[**Project site**](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**PDF**](https://arxiv.org/pdf/2612.37311)　·　[**OpenReview**](https://openreview.net/forum?id=VBuqRJIIHa)　·　[**Interactive demo ↓**](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/index.html)　·　[**Results viewer ↓**](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/results.html)　·　[**中文**](docs/README.zh-CN.md)
+[**Project site**](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**PDF**](https://arxiv.org/pdf/2612.37311)　·　[**OpenReview**](https://openreview.net/forum?id=VBuqRJIIHa)　·　[**Interactive demo ↓**](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/index.html)　·　[**Results viewer ↓**](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/results.html)　·　[**中文**](docs/README.zh-CN.md)
 
 [Quick start](#quick-start)　/　[Evidence](#what-changes)　/　[Reproduction](#reproduce-the-results)　/　[Limitations](#when-to-be-careful)　/　[Citation](#citation)
 
@@ -30,7 +30,7 @@
 Clone once. Python 3.10+ runs the input operation on CPU. The only runtime dependencies are NumPy and OpenCV.
 
 ```bash
-git clone https://github.com/xiao-zi-chen/ProxFill.git
+git clone https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH.git
 cd ProxFill
 python -m pip install -e .
 python examples/quickstart.py
@@ -62,7 +62,7 @@ python -m proxfill input.npy filled.npy --layout HWC --tau 8 --mask copied.npy
 
 ## See one decision
 
-Download [the demo](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/index.html) and open it in a browser, or open `docs/index.html` from your clone. Select **p** and **r**, then change the radius. At 8 px, the first point receives an XYZ triplet from three rows away. The other stays missing. The 13 selectable radii replay the full-frame search on the same 41 × 19 window shown here.
+Download [the demo](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/index.html) and open it in a browser, or open `docs/index.html` from your clone. Select **p** and **r**, then change the radius. At 8 px, the first point receives an XYZ triplet from three rows away. The other stays missing. The 13 selectable radii replay the full-frame search on the same 41 × 19 window shown here.
 
 <img src="docs/assets/method.png" width="100%" alt="Frozen UCN with two XYZ inputs on the same native OSD frame. In a 41 by 19 window, a 5.79 pixel lookup copies a full vector and an 8.59 pixel lookup leaves the original value.">
 
@@ -98,7 +98,7 @@ Both the shape bank and the location prior use 120 ARID10 development frames. Pl
 
 | Goal | Start here | Requires |
 |:--|:--|:--|
-| Inspect a particular gain or loss | [Download the paired viewer](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/results.html) or open `docs/results.html` | A browser |
+| Inspect a particular gain or loss | [Download the paired viewer](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/results.html) or open `docs/results.html` | A browser |
 | Rebuild reported numbers | [Table-to-file map](docs/evidence.md) and `python reproduce.py` | NumPy |
 | Run one frame or a full UCN split | [Inference guide](docs/inference.md) | Upstream UCN, checkpoint and raw data |
 | Compare other models and controls | [Upstream drivers](docs/upstream.md) | Each upstream environment |
