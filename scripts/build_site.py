@@ -120,7 +120,7 @@ index = head("ProxFill | Invalid Depth Is Not Missing Depth",
 <div class="hero-art" aria-label="Visual summary of the paper">
 <figure class="hero-figure hero-figure-main"><img src="assets/example.png" alt="Real OSD RGB-D examples comparing no depth return, published handling, and ProxFill"><figcaption>Real OSD examples · published vs ProxFill</figcaption></figure>
 <figure class="hero-figure"><img src="assets/method.png" alt="ProxFill method diagram with a frozen UCN and local XYZ donor"><figcaption>Method · frozen UCN</figcaption></figure>
-<figure class="hero-figure"><img src="assets/geometry-schematic.png" alt="Labelled geometric schematic for the ProxFill distance gate"><figcaption>Geometry · τ = 8 px</figcaption></figure>
+<figure class="hero-figure"><img src="assets/geometry-schematic-compact.png" alt="Labelled geometric schematic for the ProxFill distance gate"><figcaption>Geometry · τ = 8 px</figcaption></figure>
 </div>
 </section>
 
@@ -155,11 +155,9 @@ Your browser does not support the video element. <a href="assets/proxfill-demo.m
 <div class="figure"><img src="assets/method.png" alt="Paper method figure showing zero encoding, ProxFill, nearest measured point, and depth along a row"><p class="caption">The paper's method figure. It shows the shared RGB input, frozen UCN, local donor selection, and out-of-gate behavior.</p></div>
 </div></section>
 
-<section class="section"><div class="wrap split">
-<div><div class="eyebrow">Geometric reading</div><h2>Zero XYZ becomes a point at the camera origin.</h2>
-<p>The schematic makes the post-acquisition representation explicit. A nearby measured donor stays on the observed surface when the pixel distance is within the gate. The panel is an explanatory model and is labelled as such.</p>
-<div class="note"><strong>Reported values.</strong> The OSD analysis uses <code>τ=8</code> pixels, with <code>d(p,q)=5.79</code> pixels and <code>d(r,q)=8.59</code> pixels in the illustrated window.</div></div>
-<div class="figure"><img src="assets/geometry-schematic.png" alt="Geometric schematic showing a camera-origin zero XYZ sentinel, a local measured donor, and the ProxFill distance gate"><p class="caption">Geometric schematic for reading the representation. It is an explanatory rendering, not a sensor scan.</p></div>
+<section class="section geometry-section"><div class="wrap">
+<div class="section-header"><div><div class="eyebrow">Geometric reading</div><h2>Zero XYZ becomes a point at the camera origin.</h2></div><p>The post-acquisition representation is easier to read when the measured surface, local donor and camera-origin sentinel share one wide panel.</p></div>
+<div class="geometry-board"><div class="geometry-copy"><p>The nearby measured donor stays on the observed surface when the pixel distance is within the gate. The distant target keeps the original invalid value. This panel is an explanatory model and is labelled as such.</p><div class="note"><strong>Reported values.</strong> The OSD analysis uses <code>τ=8</code> pixels, with <code>d(p,q)=5.79</code> pixels and <code>d(r,q)=8.59</code> pixels in the illustrated window.</div><div class="geometry-rules"><div><strong>p</strong><span>5.79 px ≤ 8 px · copy X(q)</span></div><div><strong>r</strong><span>8.59 px &gt; 8 px · retain zero</span></div></div></div><div class="figure geometry-figure"><div class="figure-kicker">EXPLANATORY MODEL · OSD VALUES</div><img src="assets/geometry-schematic-compact.png" alt="Geometric schematic showing a camera-origin zero XYZ sentinel, a local measured donor, and the ProxFill distance gate"><p class="caption">The rendering explains the representation operation. It is not a recovered sensor scan.</p></div></div>
 </div></section>
 
 <section class="section"><div class="wrap">

@@ -8,12 +8,15 @@ from pathlib import Path
 import numpy as np
 import matplotlib.pyplot as plt
 from matplotlib.patches import FancyBboxPatch
+from PIL import Image
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "site" / "assets" / "geometry-schematic.png"
 OUT.parent.mkdir(parents=True, exist_ok=True)
 DOC_OUT = ROOT / "docs" / "assets" / "geometry-schematic.png"
 DOC_OUT.parent.mkdir(parents=True, exist_ok=True)
+COMPACT_OUT = ROOT / "site" / "assets" / "geometry-schematic-compact.png"
+DOC_COMPACT_OUT = ROOT / "docs" / "assets" / "geometry-schematic-compact.png"
 
 plt.rcParams["font.family"] = "DejaVu Sans"
 fig = plt.figure(figsize=(16, 9), dpi=160, facecolor="#F7F9F7")
@@ -89,4 +92,9 @@ fig.text(0.055, 0.035, "The model is an explanatory rendering. It is not a recov
 plt.savefig(OUT, dpi=160, facecolor=fig.get_facecolor(), bbox_inches="tight", pad_inches=0.04)
 fig.savefig(DOC_OUT, dpi=160, facecolor=fig.get_facecolor(), bbox_inches="tight", pad_inches=0.04)
 plt.close(fig)
+# The full figure is useful for the paper and video. The web layout uses a
+# tighter crop so the geometric construction remains legible at card width.
+for source, destination in ((OUT, COMPACT_OUT), (DOC_OUT, DOC_COMPACT_OUT)):
+    with Image.open(source) as image:
+        image.crop((500, 300, 1800, 1050)).save(destination, optimize=True)
 print(OUT)
