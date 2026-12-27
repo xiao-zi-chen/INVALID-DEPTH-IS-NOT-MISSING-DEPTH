@@ -1,4 +1,4 @@
-﻿# ProxFill
+# ProxFill
 
 > Canonical machine-readable summary for Invalid Depth Is Not Missing Depth.
 
