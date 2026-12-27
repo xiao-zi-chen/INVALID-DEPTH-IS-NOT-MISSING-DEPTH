@@ -11,7 +11,7 @@ hf = hf.replace('href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSI
                 'href="https://x1a0ch3n-proxfill-rgbd-paper.hf.space/"', 1)
 hf = hf.replace('href="assets/site.css?v=20261227b"', 'href="site.css?v=20261227b"')
 hf = re.sub(r'(src|href)="assets/([^"#]+)"', r'\1="\2"', hf)
-for page in ("method.html", "results.html", "learn.html", "demo.html", "citation.html", "faq.html", "results-viewer.html"):
+for page in ("method.html", "results.html", "learn.html", "demo.html", "citation.html", "faq.html", "results-viewer.html", "glossary.html"):
     hf = hf.replace(f'href="{page}', f'href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/{page}')
 
 paper_dock = '''
