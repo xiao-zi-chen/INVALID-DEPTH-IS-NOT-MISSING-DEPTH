@@ -1,8 +1,7 @@
 ---
 title: ProxFill | Invalid Depth Is Not Missing Depth
-emoji: "??"
-colorFrom: teal
-colorTo: blue
+colorFrom: blue
+colorTo: indigo
 sdk: static
 pinned: false
 license: other
