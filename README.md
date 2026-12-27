@@ -7,11 +7,12 @@
   <img src="docs/assets/banner.svg" width="100%" alt="ProxFill · Invalid Depth Is Not Missing Depth · ICLR 2027">
 </picture>
 
-<strong><a href="https://openreview.net/profile?id=~Yucheng_Xiao2">Yucheng Xiao</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Tinghe_Zhang3">Tinghe Zhang</a><sup>1,2</sup> · <a href="https://openreview.net/profile?id=~Haojia_Xiang2">Haojia Xiang</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Shilei_Chen1">Shilei Chen</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Jiaxing_Li9">Jiaxing Li</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Jiaheng_Chen2">Jiaheng Chen</a><sup>1,3*</sup></strong>
+<strong>Accepted at ICLR 2027</strong>
+
+<strong><a href="https://openreview.net/profile?id=~Yucheng_Xiao2">Yucheng Xiao</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Tinghe_Zhang3">Tinghe Zhang</a><sup>1,2</sup> · <a href="https://openreview.net/profile?id=~Haojia_Xiang2">Haojia Xiang</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Shilei_Chen1">Shilei Chen</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Jiaxing_Li9">Jiaxing Li</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Jiaheng_Chen2">Jiaheng Chen</a><sup>1,3</sup></strong>
 
 <sup>1</sup>Northeastern University, China　<sup>2</sup>Institute of Automation, Chinese Academy of Sciences　<sup>3</sup>Harbin Institute of Technology, Shenzhen
 
-<sup>*</sup> Corresponding author · Jiaheng Chen
 
 [**Project site**](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**PDF**](https://arxiv.org/pdf/2612.37311)　·　[**OpenReview**](https://openreview.net/forum?id=VBuqRJIIHa)　·　[**Interactive demo ↓**](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/index.html)　·　[**Results viewer ↓**](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/results.html)　·　[**中文**](docs/README.zh-CN.md)
 
@@ -25,13 +26,19 @@
 
 *Figure 1. Three selected OSD frames with 10% requested removal. Both columns of predictions use the same UCN weights. For all 111 native frames, see [Table 4](#what-changes).*
 
+## Concrete case video
+
+[![Open the 15-second OSD case demo](site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
+
+The video follows one real OSD learn21 window. It contrasts zero XYZ encoding with ProxFill at `tau=8` px, shows the measured donor coordinates and the out-of-gate target, and ends with the frozen-UCN qualitative case. [Watch in the project site](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4) or [download the MP4 from this repository](site/assets/proxfill-demo.mp4). The generation script is [`scripts/build_demo_video.py`](scripts/build_demo_video.py).
+
 ## Quick start
 
 Clone once. Python 3.10+ runs the input operation on CPU. The only runtime dependencies are NumPy and OpenCV.
 
 ```bash
 git clone https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH.git
-cd ProxFill
+cd INVALID-DEPTH-IS-NOT-MISSING-DEPTH
 python -m pip install -e .
 python examples/quickstart.py
 ```

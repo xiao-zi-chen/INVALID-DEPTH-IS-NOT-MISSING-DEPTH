@@ -7,11 +7,12 @@
   <img src="assets/banner.svg" width="100%" alt="ProxFill · Invalid Depth Is Not Missing Depth · ICLR 2027">
 </picture>
 
-<strong><a href="https://openreview.net/profile?id=~Yucheng_Xiao2">Yucheng Xiao</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Tinghe_Zhang3">Tinghe Zhang</a><sup>1,2</sup> · <a href="https://openreview.net/profile?id=~Haojia_Xiang2">Haojia Xiang</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Shilei_Chen1">Shilei Chen</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Jiaxing_Li9">Jiaxing Li</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Jiaheng_Chen2">Jiaheng Chen</a><sup>1,3*</sup></strong>
+<strong>接收于 ICLR 2027</strong>
+
+<strong><a href="https://openreview.net/profile?id=~Yucheng_Xiao2">Yucheng Xiao</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Tinghe_Zhang3">Tinghe Zhang</a><sup>1,2</sup> · <a href="https://openreview.net/profile?id=~Haojia_Xiang2">Haojia Xiang</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Shilei_Chen1">Shilei Chen</a><sup>3</sup> · <a href="https://openreview.net/profile?id=~Jiaxing_Li9">Jiaxing Li</a><sup>1,3</sup> · <a href="https://openreview.net/profile?id=~Jiaheng_Chen2">Jiaheng Chen</a><sup>1,3</sup></strong>
 
 <sup>1</sup>东北大学　<sup>2</sup>中国科学院自动化研究所　<sup>3</sup>哈尔滨工业大学（深圳）
 
-<sup>*</sup> 通讯作者　Jiaheng Chen
 
 [**项目主页**](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**英文 PDF**](https://arxiv.org/pdf/2612.37311)　·　[OpenReview](https://openreview.net/forum?id=VBuqRJIIHa)　·　[交互演示下载](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/index.html)　·　[逐帧结果下载](https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/raw/refs/heads/main/docs/results.html)　·　[English](../README.md)
 
@@ -26,6 +27,13 @@
 在本地仓库中打开 `docs/index.html`，切换到中文，选择图中的 p 和 r。当半径为 8 像素，p 从左侧五列、下方三行处取得一组坐标。r 的最近有效点在 8.59 像素以外，因此保留为零。这个窗口包含 302 个原生缺失像素，其中 297 个被填补。网页只重放输入处理。
 
 ![同一冻结 UCN 下的零值编码和局部复制。深青色突出被接受的供体与复制点。](assets/method-zh.png)
+
+
+## 具体案例视频
+
+[![打开 15 秒 OSD 案例演示](../site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
+
+视频使用真实的 OSD learn21 窗口，依次对比零 XYZ 编码和 `tau=8` 像素的 ProxFill，展示供体坐标与超出距离门限的目标，最后给出冻结 UCN 的定性结果。[在项目主页观看](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)，或下载仓库中的 [MP4 文件](../site/assets/proxfill-demo.mp4)。生成脚本为 [`scripts/build_demo_video.py`](../scripts/build_demo_video.py)。
 
 图 3 在同一帧上展示两种输入如何改变特征与预测。固定 RGB、模型权重、聚类种子和 80% 过滤阈值时，零值输入留下一个掩码，局部复制留下三个。附录 D 另列打乱同一批 XYZ 向量的对照。
 

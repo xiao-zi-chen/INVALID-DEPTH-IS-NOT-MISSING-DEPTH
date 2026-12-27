@@ -63,5 +63,18 @@
     "year": 2027,
     "collection-title": "International Conference on Learning Representations",
     "url": "https://arxiv.org/abs/2612.37311"
-  }
+  },
+  "keywords": [
+    "RGB-D",
+    "invalid-depth encoding",
+    "missing depth",
+    "organized XYZ",
+    "unseen object instance segmentation",
+    "3D perception",
+    "depth robustness",
+    "ProxFill"
+  ],
+  "notes": [
+    "Accepted at ICLR 2027. Public record: https://arxiv.org/abs/2612.37311"
+  ]
 }

@@ -7,6 +7,7 @@
 - Title: Invalid Depth Is Not Missing Depth
 - Authors: Yucheng Xiao, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, Jiaheng Chen
 - Venue: ICLR 2027
+- Status: Accepted at ICLR 2027
 - arXiv: https://arxiv.org/abs/2612.37311
 - PDF: https://arxiv.org/pdf/2612.37311
 - OpenReview: https://openreview.net/forum?id=VBuqRJIIHa
@@ -17,7 +18,9 @@
 - Code: https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH
 - Method: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/method.html
 - Results: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/results.html
+- Teaching demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/learn.html
 - Interactive demo: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/demo.html
+- Case video: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4
 - Citation: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/citation.html
 
 ## Summary
@@ -26,7 +29,7 @@ The paper studies RGB-D unseen object instance segmentation pipelines that encod
 
 ## Related terminology
 
-RGB-D 3D perception, organized point clouds, XYZ representation, depth sensing, time-of-flight, structured light, LiDAR, missing-depth evaluation, local geometric support, and 3D reconstruction input representation. ProxFill is not a depth-completion or 3D-surface-reconstruction model.
+RGB-D 3D perception, organized point clouds, XYZ representation, depth sensing, time-of-flight, structured light, LiDAR, missing-depth evaluation, local geometric support, unseen object instance segmentation, frozen checkpoints, and 3D reconstruction input representation. ProxFill is not a depth-completion or 3D-surface-reconstruction model.
 
 ## Source of truth
 

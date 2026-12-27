@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:02.000
+ProxFill: Invalid Depth Is Not Missing Depth. Accepted at ICLR 2027.
+
+00:02.000 --> 00:04.500
+Case 1 uses an actual OSD learn21 window. Missing targets receive the zero XYZ sentinel.
+
+00:04.500 --> 00:06.500
+The distance gate expands from 2 to 8 pixels on the same measured support.
+
+00:06.500 --> 00:09.000
+At tau equals 8 pixels, the measured donor for p is copied. The farther target r remains outside the gate.
+
+00:09.000 --> 00:12.000
+The same OSD frames show a qualitative difference between published handling and ProxFill in frozen UCN.
+
+00:12.000 --> 00:14.500
+The reported gains are within the evaluated frozen pipeline and corruption conditions.
+
+00:14.500 --> 00:16.500
+Read the paper and use the interactive teaching demo to inspect the donor decision.

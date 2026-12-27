@@ -25,6 +25,18 @@ def head(title, description, path="", schema=None):
 <meta name="description" content="{description}">
 <meta name="keywords" content="RGB-D, invalid-depth encoding, missing depth, organized XYZ point cloud, unseen object instance segmentation, depth corruption, ProxFill, local geometric support, frozen checkpoint, robustness evaluation, 3D perception, depth sensing, time-of-flight, LiDAR, structured light, 3D reconstruction input representation">
 <meta name="author" content="{AUTHORS}">
+<meta name="citation_title" content="Invalid Depth Is Not Missing Depth">
+<meta name="citation_author" content="Yucheng Xiao">
+<meta name="citation_author" content="Tinghe Zhang">
+<meta name="citation_author" content="Haojia Xiang">
+<meta name="citation_author" content="Shilei Chen">
+<meta name="citation_author" content="Jiaxing Li">
+<meta name="citation_author" content="Jiaheng Chen">
+<meta name="citation_publication_date" content="2026/12/22">
+<meta name="citation_conference" content="ICLR 2027">
+<meta name="citation_pdf_url" content="{PDF}">
+<meta name="citation_arxiv_id" content="2612.37311">
+<meta name="citation_abstract_html_url" content="{ARXIV}">
 <link rel="canonical" href="{url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="{title}">
@@ -47,6 +59,7 @@ def head(title, description, path="", schema=None):
 <a href="index.html">Overview</a>
 <a href="method.html">Method</a>
 <a href="results.html">Results</a>
+<a href="learn.html">Learn</a>
 <a href="demo.html">Live demo</a>
 <a href="citation.html">Citation</a>
 <a href="{REPO}">Code ↗</a>
@@ -69,7 +82,7 @@ article_schema = {
     "@graph":[
         {"@type":"ScholarlyArticle","@id":ARXIV,"name":"Invalid Depth Is Not Missing Depth",
          "headline":"Invalid Depth Is Not Missing Depth","url":ARXIV,"sameAs":[ARXIV,PDF,OPENREVIEW],
-         "datePublished":"2026-12-22","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},
+         "datePublished":"2026-12-22","publicationStatus":"Accepted at ICLR 2027","award":"Accepted at ICLR 2027","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},"publisher":{"@type":"Organization","name":"International Conference on Learning Representations","url":"https://iclr.cc/"},
          "author":[{"@type":"Person","name":x} for x in AUTHORS.replace(" and ",", ").split(", ") if x],
          "keywords":["RGB-D","invalid depth","organized XYZ","unseen object instance segmentation","ProxFill"],
          "abstract":"Common RGB-D pipelines encode invalid depth as XYZ=(0,0,0). ProxFill copies a nearby valid XYZ triplet within a distance gate and evaluates robustness under observed missing-depth patterns.",
@@ -85,18 +98,19 @@ index = head("ProxFill | Invalid Depth Is Not Missing Depth",
              "", article_schema) + f"""
 <section class="wrap hero">
 <div>
-<div class="eyebrow">ICLR 2027 · arXiv:2612.37311</div>
+<div class="eyebrow">ICLR 2027 ACCEPTED / arXiv:2612.37311</div>
 <h1>Invalid depth is not missing depth.</h1>
 <p class="lede">ProxFill makes missing RGB-D observations explicit for a frozen segmentation pipeline. It copies a nearby valid XYZ triplet only when a local donor lies within the distance gate, leaving measured points untouched.</p>
 <p class="byline"><strong>{AUTHORS}</strong><br>Northeastern University · Institute of Automation, Chinese Academy of Sciences · Harbin Institute of Technology, Shenzhen</p>
 <div class="actions"><a class="button primary" href="{ARXIV}">Read the paper ↗</a><a class="button" href="demo.html">Run the interactive demo</a><a class="button" href="{REPO}">Inspect the code</a></div>
 <p class="byline">A diagnostic and evaluation contribution for RGB-D pipelines that represent invalid depth as organized XYZ.</p>
+<div class="note"><strong>Accepted at ICLR 2027.</strong> The public arXiv record lists the paper as accepted and links the final public version.</div>
 </div>
 <div class="hero-art"><img src="assets/example.png" alt="Three RGB-D examples comparing missing depth, published handling, and ProxFill"></div>
 </section>
 
 <section class="section"><div class="wrap">
-<div class="section-header"><div><div class="eyebrow">Paper video</div><h2>See the operation in 13 seconds</h2></div><p>A short overview built from the paper's method figure and OSD qualitative examples. Captions are included.</p></div>
+<div class="section-header"><div><div class="eyebrow">Concrete case video</div><h2>Follow one OSD donor decision</h2></div><p>The video uses the actual OSD learn21 41 ? 19 window, compares zero encoding with tau=8 ProxFill, and then shows the frozen-UCN qualitative case. Captions are included.</p></div>
 <video controls preload="metadata" poster="assets/proxfill-demo-poster.png">
 <source src="assets/proxfill-demo.mp4" type="video/mp4">
 <track kind="captions" srclang="en" src="assets/proxfill-demo.vtt" label="English" default>
@@ -131,6 +145,7 @@ Your browser does not support the video element. <a href="assets/proxfill-demo.m
 <div class="site-map">
 <a href="method.html"><strong>Method and assumptions</strong><span>Invalid-depth encoding, local donor support, corruption protocol, and limitations.</span></a>
 <a href="results.html"><strong>Results and controls</strong><span>Frozen-pipeline comparisons, independent corruption sources, and the shuffle control.</span></a>
+<a href="learn.html"><strong>Teaching demo</strong><span>Click a real OSD window, change tau, and inspect the donor XYZ decision step by step.</span></a>
 <a href="demo.html"><strong>Interactive Figure 3 replay</strong><span>Explore the 41×19 window and change the distance radius in a browser.</span></a>
 <a href="citation.html"><strong>Citation and resources</strong><span>BibTeX, CITATION.cff, reproducibility commands, and canonical links.</span></a>
 </div>
@@ -189,7 +204,7 @@ results = head("Results | ProxFill", "Results and controls for ProxFill on froze
 
 citation = head("Citation and resources | ProxFill", "Canonical citation, source code, paper, interactive demo, and reproducibility resources for ProxFill.", "citation.html", article_schema) + f"""
 <section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Citation</div><div class="eyebrow">Reproducibility</div><h1>Use the canonical record.</h1><p>For the paper, cite the public arXiv record below. The repository also contains CITATION.cff, evidence records, tests, and an offline paired viewer.</p></section>
-<section class="section"><div class="wrap split"><div><div class="eyebrow">Paper</div><h2>Invalid Depth Is Not Missing Depth</h2><p><strong>{AUTHORS}</strong></p><p>Published as a conference paper at ICLR 2027. The canonical preprint identifier is arXiv:2612.37311.</p><div class="actions"><a class="button primary" href="{ARXIV}">arXiv abstract</a><a class="button" href="{PDF}">PDF</a><a class="button" href="{OPENREVIEW}">OpenReview</a></div></div><div class="card"><div class="kicker">Repository</div><p><a href="{REPO}">{REPO}</a></p><p>Training-free local XYZ copying for RGB-D instance segmentation, with a CPU reference implementation and stored evidence.</p><p><a href="{REPO}/blob/main/CITATION.cff">CITATION.cff ↗</a> · <a href="{REPO}/blob/main/NOTICE.md">provenance and terms ↗</a></p></div></div></section>
+<section class="section"><div class="wrap split"><div><div class="eyebrow">Paper</div><h2>Invalid Depth Is Not Missing Depth</h2><p><strong>{AUTHORS}</strong></p><p><strong>Accepted at ICLR 2027.</strong> The arXiv record explicitly lists the acceptance status. The canonical public identifier is arXiv:2612.37311.</p><div class="actions"><a class="button primary" href="{ARXIV}">arXiv abstract</a><a class="button" href="{PDF}">PDF</a><a class="button" href="{OPENREVIEW}">OpenReview</a></div></div><div class="card"><div class="kicker">Repository</div><p><a href="{REPO}">{REPO}</a></p><p>Training-free local XYZ copying for RGB-D instance segmentation, with a CPU reference implementation and stored evidence.</p><p><a href="{REPO}/blob/main/CITATION.cff">CITATION.cff ↗</a> · <a href="{REPO}/blob/main/NOTICE.md">provenance and terms ↗</a></p></div></div></section>
 <section class="section"><div class="wrap"><div class="eyebrow">BibTeX</div><pre><code>@inproceedings{{xiao2027invalid,
   title         = {{Invalid Depth Is Not Missing Depth}},
   author        = {{Xiao, Yucheng and Zhang, Tinghe and Xiang, Haojia and
@@ -236,9 +251,16 @@ viewer_text = re.sub(
     r'<title>[^<]+</title>',
     '<title>Paired frame results | ProxFill</title>\n'
     '<meta name="description" content="Offline paired frame viewer for ProxFill frozen-pipeline comparisons and RGB-D missing-depth robustness records.">\n'
+    f'<meta name="author" content="{AUTHORS}">\n'
+    '<meta name="keywords" content="RGB-D, invalid depth, missing-depth robustness, frozen pipeline, ProxFill, ICLR 2027">\n'
     f'<link rel="canonical" href="{BASE}results-viewer.html">',
     viewer_text,
     count=1,
+)
+viewer_text = viewer_text.replace(
+    '<div class="tag">PROXFILL &nbsp; / &nbsp; PAIRED SCORES</div>',
+    '<div class="tag">PROXFILL &nbsp; / &nbsp; PAIRED SCORES &nbsp; / &nbsp; ICLR 2027 ACCEPTED</div>',
+    1,
 )
 (SITE / "results-viewer.html").write_text(viewer_text, encoding="utf-8")
 print("Wrote", len(list(SITE.glob("*.html"))), "HTML pages")

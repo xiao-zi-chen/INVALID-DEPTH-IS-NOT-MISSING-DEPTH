@@ -47,5 +47,5 @@ def test_author_profiles_and_affiliations():
         "Yucheng_Xiao2", "Tinghe_Zhang3", "Haojia_Xiang2",
         "Shilei_Chen1", "Jiaxing_Li9", "Jiaheng_Chen2",
     ]
-    assert [mark for _, _, mark in authors] == ["1,3", "1,2", "3", "3", "1,3", "1,3*"]
-    assert [name for _, name, mark in authors if "*" in mark] == ["Jiaheng Chen"]
+    assert [mark for _, _, mark in authors] == ["1,3", "1,2", "3", "3", "1,3", "1,3"]
+    assert [name for _, name, mark in authors if "*" in mark] == []
