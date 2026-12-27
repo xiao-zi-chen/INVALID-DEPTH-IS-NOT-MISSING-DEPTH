@@ -1,22 +1,19 @@
 WEBVTT
 
-00:00.000 --> 00:03.500
-Invalid Depth Is Not Missing Depth. A concrete RGB-D case study from ProxFill, accepted at ICLR 2027.
+00:00.000 --> 00:03.600
+Invalid depth is not missing depth. A real RGB-D input convention can change a frozen model's evidence.
 
-00:03.500 --> 00:09.500
-The real OSD learn21 frame contains measured RGB-D observations and structured missing-depth regions.
+00:03.600 --> 00:08.800
+The RGB frame, target frame and checkpoint stay fixed while the XYZ input changes.
 
-00:09.500 --> 00:16.000
-The same frozen UCN receives either zero XYZ encoding or a local post-acquisition representation.
+00:08.800 --> 00:14.300
+A nearby measured point is copied only inside the distance gate. A distant target keeps the sentinel.
 
-00:16.000 --> 00:23.500
-On the real 41 by 19 window, p is within 5.79 pixels and copies the donor XYZ. r is 8.59 pixels away and keeps zero.
+00:14.300 --> 00:19.300
+ProxFill changes the representation before the existing frozen pipeline.
 
-00:23.500 --> 00:29.000
-The RGB frame, checkpoint, clustering seed, and validity filter stay fixed while the input representation changes.
+00:19.300 --> 00:24.100
+On OSD at 20.13 percent achieved removal, the paired result gains 17.61 Object-F points and 25.39 Boundary-F points.
 
-00:29.000 --> 00:33.500
-OSD gains are reported within the evaluated frozen pipeline and corruption condition.
-
-00:33.500 --> 00:37.500
-ProxFill is a post-acquisition input intervention with explicit scale, material, and pipeline limits.
+00:24.100 --> 00:28.000
+The claim is bounded by the evaluated input conventions, image scale, materials, pipelines and missingness regimes.

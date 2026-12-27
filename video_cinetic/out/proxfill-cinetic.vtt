@@ -1,0 +1,19 @@
+WEBVTT
+
+00:00.000 --> 00:03.600
+Invalid depth is not missing depth. A real RGB-D input convention can change a frozen model's evidence.
+
+00:03.600 --> 00:08.800
+The RGB frame, target frame and checkpoint stay fixed while the XYZ input changes.
+
+00:08.800 --> 00:14.300
+A nearby measured point is copied only inside the distance gate. A distant target keeps the sentinel.
+
+00:14.300 --> 00:19.300
+ProxFill changes the representation before the existing frozen pipeline.
+
+00:19.300 --> 00:24.100
+On OSD at 20.13 percent achieved removal, the paired result gains 17.61 Object-F points and 25.39 Boundary-F points.
+
+00:24.100 --> 00:28.000
+The claim is bounded by the evaluated input conventions, image scale, materials, pipelines and missingness regimes.

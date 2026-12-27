@@ -139,7 +139,7 @@ article_schema = {
          "description":"A real OSD case video showing zero XYZ encoding, local donor selection, a labelled geometric schematic, and frozen-pipeline evidence.",
          "keywords":["RGB-D", "invalid depth", "zero XYZ", "organized point cloud", "local XYZ donor", "unseen object segmentation"],
          "thumbnailUrl":BASE+"assets/proxfill-demo-poster.png","contentUrl":BASE+"assets/proxfill-demo.mp4",
-         "uploadDate":"2026-12-27","duration":"PT36S","isPartOf":{"@type":"ScholarlyArticle","@id":ARXIV}}
+         "uploadDate":"2026-12-27","duration":"PT28S","isPartOf":{"@type":"ScholarlyArticle","@id":ARXIV}}
     ]
 }
 
