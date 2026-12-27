@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FAQ | ProxFill</title>
+<meta name="description" content="Frequently asked questions about ProxFill, RGB-D invalid-depth handling, the corruption protocol, and transfer conditions.">
+<meta name="keywords" content="RGB-D, invalid-depth encoding, missing depth, organized XYZ point cloud, unseen object instance segmentation, depth corruption, ProxFill, local geometric support, frozen checkpoint, robustness evaluation, 3D perception, depth sensing, time-of-flight, LiDAR, structured light, 3D reconstruction input representation">
+<meta name="author" content="Yucheng Xiao, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, and Jiaheng Chen">
+<link rel="canonical" href="https://xiao-zi-chen.github.io/ProxFill/faq.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="FAQ | ProxFill">
+<meta property="og:description" content="Frequently asked questions about ProxFill, RGB-D invalid-depth handling, the corruption protocol, and transfer conditions.">
+<meta property="og:url" content="https://xiao-zi-chen.github.io/ProxFill/faq.html">
+<meta property="og:image" content="https://xiao-zi-chen.github.io/ProxFill/assets/example.png">
+<meta property="og:image:alt" content="RGB-D frames comparing published invalid-depth handling with ProxFill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="FAQ | ProxFill">
+<meta name="twitter:description" content="Frequently asked questions about ProxFill, RGB-D invalid-depth handling, the corruption protocol, and transfer conditions.">
+<meta name="twitter:image" content="https://xiao-zi-chen.github.io/ProxFill/assets/example.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://arxiv.org/abs/2612.37311","name":"Invalid Depth Is Not Missing Depth","headline":"Invalid Depth Is Not Missing Depth","url":"https://arxiv.org/abs/2612.37311","sameAs":["https://arxiv.org/abs/2612.37311","https://arxiv.org/pdf/2612.37311","https://openreview.net/forum?id=VBuqRJIIHa"],"datePublished":"2026-12-22","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},"author":[{"@type":"Person","name":"Yucheng Xiao"},{"@type":"Person","name":"Tinghe Zhang"},{"@type":"Person","name":"Haojia Xiang"},{"@type":"Person","name":"Shilei Chen"},{"@type":"Person","name":"Jiaxing Li,"},{"@type":"Person","name":"Jiaheng Chen"}],"keywords":["RGB-D","invalid depth","organized XYZ","unseen object instance segmentation","ProxFill"],"abstract":"Common RGB-D pipelines encode invalid depth as XYZ=(0,0,0). ProxFill copies a nearby valid XYZ triplet within a distance gate and evaluates robustness under observed missing-depth patterns.","codeRepository":"https://github.com/xiao-zi-chen/ProxFill"},{"@type":"SoftwareSourceCode","name":"ProxFill","codeRepository":"https://github.com/xiao-zi-chen/ProxFill","url":"https://github.com/xiao-zi-chen/ProxFill","programmingLanguage":"Python","runtimePlatform":"Python 3.10+","softwareVersion":"1.0.0","citation":"https://arxiv.org/abs/2612.37311"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap topbar-inner">
+<a class="brand" href="index.html">Prox<span>Fill</span></a>
+<nav aria-label="Primary navigation">
+<a href="index.html">Overview</a>
+<a href="method.html">Method</a>
+<a href="results.html">Results</a>
+<a href="demo.html">Live demo</a>
+<a href="citation.html">Citation</a>
+<a href="https://github.com/xiao-zi-chen/ProxFill">Code ↗</a>
+</nav>
+</div></header>
+<main id="main">
+
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / FAQ</div><div class="eyebrow">Reader guide</div><h1>Questions the paper answers.</h1><p>Short answers with links to the full paper and repository evidence.</p></section>
+<section class="section faq"><div class="wrap">
+<details open><summary>What is ProxFill?</summary><p>ProxFill is a training-free post-acquisition operation that copies a nearby valid XYZ triplet into an invalid pixel when the donor lies within a distance gate. It does not modify model weights.</p></details>
+<details><summary>Does ProxFill reconstruct the missing physical measurement?</summary><p>No. It changes the representation supplied to the downstream model. Sensor-native calibration or confidence screening can precede it. The paper states this distinction explicitly.</p></details>
+<details><summary>What does the corruption protocol model?</summary><p>It models observed connected hole shapes and spatial placement statistics. It does not claim to capture every material-dependent failure, including transparent or specular surfaces.</p></details>
+<details><summary>Why does image resolution matter?</summary><p>The gate is measured in pixels, so its physical footprint changes with resolution, focal length, and range. The HouseCat6D controls show partial recovery after scaling the gate.</p></details>
+<details><summary>Can I use ProxFill with any RGB-D model?</summary><p>The strongest claim is within pipelines whose input representation is affected by invalid XYZ. Models with explicit validity handling or different geometric representations need separate evaluation.</p></details>
+<details><summary>Where are the data and model weights?</summary><p>The repository does not redistribute benchmark archives or third-party weights. It contains the CPU reference implementation, stored records, audit scripts, and links to upstream sources.</p></details>
+<details><summary>Is ProxFill a 3D reconstruction or depth-completion model?</summary><p>No. It is a post-acquisition representation intervention for a frozen segmentation pipeline. The site uses 3D perception and reconstruction as related context, while the measured task is unseen-object instance segmentation.</p></details>
+</div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row">
+<span>ProxFill · Invalid Depth Is Not Missing Depth · ICLR 2027</span>
+<span><a href="https://arxiv.org/abs/2612.37311">arXiv:2612.37311</a> · <a href="https://github.com/xiao-zi-chen/ProxFill">GitHub</a> · <a href="https://openreview.net/forum?id=VBuqRJIIHa">OpenReview</a></span>
+</div></footer>
+</body></html>

@@ -1,0 +1,245 @@
+﻿from pathlib import Path
+import re
+import json
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+SITE.mkdir(exist_ok=True)
+
+ARXIV = "https://arxiv.org/abs/2612.37311"
+PDF = "https://arxiv.org/pdf/2612.37311"
+REPO = "https://github.com/xiao-zi-chen/ProxFill"
+OPENREVIEW = "https://openreview.net/forum?id=VBuqRJIIHa"
+BASE = "https://xiao-zi-chen.github.io/ProxFill/"
+AUTHORS = "Yucheng Xiao, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, and Jiaheng Chen"
+
+def head(title, description, path="", schema=None):
+    url = BASE + path
+    schema_tag = f'<script type="application/ld+json">{json.dumps(schema, ensure_ascii=False, separators=(",", ":"))}</script>' if schema else ""
+    return f"""<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<meta name="description" content="{description}">
+<meta name="keywords" content="RGB-D, invalid-depth encoding, missing depth, organized XYZ point cloud, unseen object instance segmentation, depth corruption, ProxFill, local geometric support, frozen checkpoint, robustness evaluation, 3D perception, depth sensing, time-of-flight, LiDAR, structured light, 3D reconstruction input representation">
+<meta name="author" content="{AUTHORS}">
+<link rel="canonical" href="{url}">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{title}">
+<meta property="og:description" content="{description}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{BASE}assets/example.png">
+<meta property="og:image:alt" content="RGB-D frames comparing published invalid-depth handling with ProxFill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{description}">
+<meta name="twitter:image" content="{BASE}assets/example.png">
+<link rel="stylesheet" href="assets/site.css">
+{schema_tag}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap topbar-inner">
+<a class="brand" href="index.html">Prox<span>Fill</span></a>
+<nav aria-label="Primary navigation">
+<a href="index.html">Overview</a>
+<a href="method.html">Method</a>
+<a href="results.html">Results</a>
+<a href="demo.html">Live demo</a>
+<a href="citation.html">Citation</a>
+<a href="{REPO}">Code ↗</a>
+</nav>
+</div></header>
+<main id="main">
+"""
+
+def foot():
+    return f"""</main>
+<footer class="footer"><div class="wrap footer-row">
+<span>ProxFill · Invalid Depth Is Not Missing Depth · ICLR 2027</span>
+<span><a href="{ARXIV}">arXiv:2612.37311</a> · <a href="{REPO}">GitHub</a> · <a href="{OPENREVIEW}">OpenReview</a></span>
+</div></footer>
+</body></html>
+"""
+
+article_schema = {
+    "@context":"https://schema.org",
+    "@graph":[
+        {"@type":"ScholarlyArticle","@id":ARXIV,"name":"Invalid Depth Is Not Missing Depth",
+         "headline":"Invalid Depth Is Not Missing Depth","url":ARXIV,"sameAs":[ARXIV,PDF,OPENREVIEW],
+         "datePublished":"2026-12-22","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},
+         "author":[{"@type":"Person","name":x} for x in AUTHORS.replace(" and ",", ").split(", ") if x],
+         "keywords":["RGB-D","invalid depth","organized XYZ","unseen object instance segmentation","ProxFill"],
+         "abstract":"Common RGB-D pipelines encode invalid depth as XYZ=(0,0,0). ProxFill copies a nearby valid XYZ triplet within a distance gate and evaluates robustness under observed missing-depth patterns.",
+         "codeRepository":REPO},
+        {"@type":"SoftwareSourceCode","name":"ProxFill","codeRepository":REPO,"url":REPO,
+         "programmingLanguage":"Python","runtimePlatform":"Python 3.10+","softwareVersion":"1.0.0",
+         "citation":ARXIV}
+    ]
+}
+
+index = head("ProxFill | Invalid Depth Is Not Missing Depth",
+             "ProxFill is a training-free local XYZ intervention for RGB-D unseen object instance segmentation. It studies invalid-depth encoding, structured missingness, and frozen-model robustness.",
+             "", article_schema) + f"""
+<section class="wrap hero">
+<div>
+<div class="eyebrow">ICLR 2027 · arXiv:2612.37311</div>
+<h1>Invalid depth is not missing depth.</h1>
+<p class="lede">ProxFill makes missing RGB-D observations explicit for a frozen segmentation pipeline. It copies a nearby valid XYZ triplet only when a local donor lies within the distance gate, leaving measured points untouched.</p>
+<p class="byline"><strong>{AUTHORS}</strong><br>Northeastern University · Institute of Automation, Chinese Academy of Sciences · Harbin Institute of Technology, Shenzhen</p>
+<div class="actions"><a class="button primary" href="{ARXIV}">Read the paper ↗</a><a class="button" href="demo.html">Run the interactive demo</a><a class="button" href="{REPO}">Inspect the code</a></div>
+<p class="byline">A diagnostic and evaluation contribution for RGB-D pipelines that represent invalid depth as organized XYZ.</p>
+</div>
+<div class="hero-art"><img src="assets/example.png" alt="Three RGB-D examples comparing missing depth, published handling, and ProxFill"></div>
+</section>
+
+<section class="section"><div class="wrap">
+<div class="section-header"><div><div class="eyebrow">Paper video</div><h2>See the operation in 13 seconds</h2></div><p>A short overview built from the paper's method figure and OSD qualitative examples. Captions are included.</p></div>
+<video controls preload="metadata" poster="assets/proxfill-demo-poster.png">
+<source src="assets/proxfill-demo.mp4" type="video/mp4">
+<track kind="captions" srclang="en" src="assets/proxfill-demo.vtt" label="English" default>
+Your browser does not support the video element. <a href="assets/proxfill-demo.mp4">Download the MP4 demo.</a>
+</video>
+<p class="video-caption">The video shows the representation change and selected qualitative frames. Quantitative claims are reported with their exact evaluation conditions below.</p>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-header"><div><div class="eyebrow">At a glance</div><h2>What the paper establishes</h2></div><p>All accuracy comparisons below keep the downstream checkpoint frozen. The scope is within the evaluated pipelines and missingness regimes.</p></div>
+<div class="grid">
+<article class="card"><div class="metric">+17.61</div><div class="metric-label">Object-F points</div><div class="metric-note">OSD · 20.13% achieved removal · frozen UCN</div></article>
+<article class="card"><div class="metric orange">+25.39</div><div class="metric-label">Boundary-F points</div><div class="metric-note">OSD · 20.13% achieved removal · frozen UCN</div></article>
+<article class="card"><div class="metric">88.69</div><div class="metric-label">Object-F under cumulative corruption</div><div class="metric-note">OSD · missingness plus bounded donor noise</div></article>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<div><div class="eyebrow">Method</div><h2>Preserve local geometry without retraining.</h2>
+<p>Invalid pixels are often encoded as the camera-origin sentinel. A frozen model can then receive a geometric point that was never measured. ProxFill operates after acquisition and before segmentation.</p>
+<ul class="list">
+<li><strong>Measured support stays fixed.</strong><span>Only originally valid pixels can act as donors.</span></li>
+<li><strong>One complete XYZ triplet is copied.</strong><span>No RGB guidance, learned parameters, or new checkpoint is required.</span></li>
+<li><strong>A distance gate limits locality.</strong><span>At the reported OSD operating point, the gate is τ=8 pixels.</span></li>
+</ul>
+<a class="button" href="method.html">Read the method page</a></div>
+<div class="figure"><img src="assets/method.png" alt="Paper method figure showing zero encoding, ProxFill, nearest measured point, and depth along a row"><p class="caption">The paper's method figure. It shows the shared RGB input, frozen UCN, local donor selection, and out-of-gate behavior.</p></div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="section-header"><div><div class="eyebrow">Explore</div><h2>Evidence you can inspect</h2></div><p>Each page is a stable, crawlable entry point with a clear scope and a direct source link.</p></div>
+<div class="site-map">
+<a href="method.html"><strong>Method and assumptions</strong><span>Invalid-depth encoding, local donor support, corruption protocol, and limitations.</span></a>
+<a href="results.html"><strong>Results and controls</strong><span>Frozen-pipeline comparisons, independent corruption sources, and the shuffle control.</span></a>
+<a href="demo.html"><strong>Interactive Figure 3 replay</strong><span>Explore the 41×19 window and change the distance radius in a browser.</span></a>
+<a href="citation.html"><strong>Citation and resources</strong><span>BibTeX, CITATION.cff, reproducibility commands, and canonical links.</span></a>
+</div>
+</div></section>
+
+<section class="section"><div class="wrap">
+<div class="eyebrow">Scope</div><h2>Use the result with the right conditions.</h2>
+<p class="quote">ProxFill is a post-acquisition input intervention. It does not reconstruct raw sensor measurements, guarantee correctness across depth discontinuities, or establish robustness for models with explicit invalid-depth handling. See the <a href="method.html#limitations">limitations</a> before transferring the pixel gate to a new resolution or sensor.</p>
+</div></section>
+"""
+(SITE/"index.html").write_text(index+foot(),encoding="utf-8")
+
+method = head("Method | ProxFill", "How ProxFill handles invalid RGB-D depth as organized XYZ, with local donor selection, a distance gate, and explicit scope.", "method.html", article_schema) + f"""
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Method</div><div class="eyebrow">Input representation</div><h1>Local support for invalid XYZ.</h1><p>ProxFill tests whether a segmentation pipeline's response changes when missing observations are represented as nearby measured geometry instead of a camera-origin sentinel.</p></section>
+<section class="section"><div class="wrap"><div class="figure"><img src="assets/method.png" alt="ProxFill method architecture and local nearest-point analysis"><p class="caption">A shared RGB image and one frozen model receive either zero XYZ or ProxFill's gated local XYZ assignment.</p></div></div></section>
+<section class="section"><div class="wrap split">
+<div><div class="eyebrow">01 · Confound</div><h2>Zero is a coordinate, not an absence.</h2><p>Many organized RGB-D loaders encode invalid pixels as <code>XYZ=(0,0,0)</code>. A point-cloud model may therefore process an artificial cluster at the camera origin. The paper separates that encoding effect from downstream architecture by comparing inputs to the same frozen checkpoint.</p><p class="note">The broader context includes RGB-D 3D perception and the input representation used before tasks such as reconstruction. ProxFill itself evaluates unseen-object segmentation and does not claim to reconstruct a missing surface.</p></div>
+<div class="card"><div class="kicker">Representation contract</div><p><strong>Valid return</strong> · finite XYZ with positive Z</p><p><strong>Invalid return</strong> · excluded from donor support</p><p><strong>Output</strong> · measured values preserved, gated copies inserted only at invalid targets</p></div>
+</div></section>
+<section class="section"><div class="wrap split">
+<div><div class="eyebrow">02 · Intervention</div><h2>Copy a local measured triplet.</h2><p>For an invalid target pixel <code>p</code>, choose a nearest valid donor <code>q</code> in the original support mask. If <code>d(p,q) ≤ τ</code>, assign the donor's complete XYZ vector. If the gate is exceeded, retain the original invalid encoding.</p><pre><code>support = (xyz[2] &gt; 0) &amp; finite(xyz).all(axis=0)
+donor = nearest_original_valid_pixel(target, support)
+filled[target] = xyz[:, donor]       if distance &lt;= tau
+filled[target] = xyz[:, target]      otherwise</code></pre></div>
+<div class="card"><div class="kicker">Why complete XYZ?</div><p>It is a minimal post-hoc operation that preserves the recorded donor measurement. A target-ray reprojection control gives similar segmentation scores in the paper, supporting locality as the central factor rather than a unique reconstruction rule.</p></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="eyebrow">03 · Evaluation</div><h2>Corruptions that preserve observed structure.</h2>
+<p>The protocol samples connected hole shapes and placement statistics from observed missing-depth frames. A separate transfer experiment builds both components only from 120 ARID10 development frames before applying the generator to OSD and held-out OCID. The paper also reports real ToF and outdoor LiDAR controls.</p>
+<div class="grid"><article class="card"><div class="kicker">Structured holes</div><p>Connected components and spatial placement are sampled instead of independent i.i.d. pixels.</p></article><article class="card"><div class="kicker">Source transfer</div><p>The independent-source experiment excludes target collections from both the shape bank and placement prior.</p></article><article class="card"><div class="kicker">Mechanistic control</div><p>A fixed fill mask and fixed XYZ multiset are shuffled to test whether local image–geometry correspondence matters.</p></article></div>
+</div></section>
+<section id="limitations" class="section"><div class="wrap"><div class="eyebrow">Limitations</div><h2>What the method does not claim.</h2><ul class="list">
+<li><strong>Not raw sensor reconstruction.</strong><span>Sensor-native confidence checks, calibration, or material-specific failure models can precede ProxFill.</span></li>
+<li><strong>Not scale invariant.</strong><span>The pixel gate depends on image resolution, intrinsics, and object distance. HouseCat6D scale controls recover only part of the VGA boundary gap.</span></li>
+<li><strong>Not a universal segmentation guarantee.</strong><span>Donors can cross object boundaries, and pipelines with explicit validity handling need their own evaluation.</span></li>
+<li><strong>Not a material model.</strong><span>Transparent and specular failures can be material-dependent. The paper reports this limitation explicitly.</span></li>
+</ul></div></section>
+"""
+(SITE/"method.html").write_text(method+foot(),encoding="utf-8")
+
+results = head("Results | ProxFill", "Results and controls for ProxFill on frozen RGB-D unseen object instance segmentation pipelines.", "results.html", article_schema) + f"""
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Results</div><div class="eyebrow">Frozen-pipeline evidence</div><h1>Accuracy changes when the input changes.</h1><p>These paired comparisons use the same checkpoint and differ in invalid-depth handling. Scores are percentages and deltas are percentage points.</p></section>
+<section class="section"><div class="wrap"><div class="section-header"><div><h2>Native OSD · original filter on</h2><p>111 frames, native resolution, published zero encoding versus ProxFill.</p></div><a class="button" href="results-viewer.html">Open paired results viewer</a></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Pipeline</th><th>Object-F baseline → ProxFill</th><th>Δ</th><th>Boundary-F baseline → ProxFill</th><th>Δ</th></tr></thead><tbody>
+<tr><td><strong>UCN</strong></td><td>86.26 → 89.03</td><td>+2.77</td><td>67.38 → 74.44</td><td>+7.06</td></tr>
+<tr><td><strong>UCN+</strong></td><td>87.28 → 90.05</td><td>+2.77</td><td>70.50 → 77.43</td><td>+6.93</td></tr>
+<tr><td><strong>MSMFormer</strong></td><td>82.81 → 88.85</td><td>+6.04</td><td>60.61 → 75.72</td><td>+15.11</td></tr>
+<tr><td><strong>MSMFormer+</strong></td><td>86.50 → 89.01</td><td>+2.51</td><td>68.30 → 76.21</td><td>+7.91</td></tr>
+</tbody></table></div></div></section>
+<section class="section"><div class="wrap"><div class="section-header"><div><h2>Independent corruption sources</h2><p>The generator uses only 120 ARID10 development frames for the shape bank and placement prior. Placement continues until 20.02% of valid pixels is removed.</p></div></div>
+<div class="table-wrap"><table class="table"><thead><tr><th>Target</th><th>Valid pixels removed</th><th>Object-F baseline → ProxFill</th><th>Boundary-F baseline → ProxFill</th></tr></thead><tbody><tr><td><strong>OSD · 111 frames</strong></td><td>20.02%</td><td>82.29 → 88.76</td><td>60.23 → 73.44</td></tr><tr><td><strong>OCID · 200 held-out frames</strong></td><td>20.02%</td><td>88.16 → 90.55</td><td>73.10 → 80.15</td></tr></tbody></table></div></div></section>
+<section class="section"><div class="wrap split"><div><div class="eyebrow">Spatial correspondence</div><h2>Local assignment is part of the effect.</h2><p>With the filled pixel set and complete XYZ multiset fixed, local assignment gives <strong>88.51 Object-F</strong> versus <strong>54.60</strong> after shuffling under the OSD 20% condition with filtering disabled. This is a mechanistic control for local image–geometry correspondence.</p></div><div class="card"><div class="metric">7,346</div><div class="metric-label">paired rows in the viewer</div><div class="metric-note">Stored records for inspecting gains and failure cases</div><p><a href="results-viewer.html">Open the offline viewer →</a></p></div></div></section>
+<section class="section"><div class="wrap"><div class="eyebrow">Interpretation</div><h2>Useful evidence with a bounded claim.</h2><p class="quote">The results support an input-handling confound within the evaluated frozen pipelines. They do not rank architectures by encoding alone, and they do not establish robustness for sensors, materials, resolutions, or downstream consumers outside the tested conditions.</p><div class="actions"><a class="button primary" href="{ARXIV}">Read all tables in the paper ↗</a><a class="button" href="method.html#limitations">Review limitations</a></div></div></section>
+"""
+(SITE/"results.html").write_text(results+foot(),encoding="utf-8")
+
+citation = head("Citation and resources | ProxFill", "Canonical citation, source code, paper, interactive demo, and reproducibility resources for ProxFill.", "citation.html", article_schema) + f"""
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Citation</div><div class="eyebrow">Reproducibility</div><h1>Use the canonical record.</h1><p>For the paper, cite the public arXiv record below. The repository also contains CITATION.cff, evidence records, tests, and an offline paired viewer.</p></section>
+<section class="section"><div class="wrap split"><div><div class="eyebrow">Paper</div><h2>Invalid Depth Is Not Missing Depth</h2><p><strong>{AUTHORS}</strong></p><p>Published as a conference paper at ICLR 2027. The canonical preprint identifier is arXiv:2612.37311.</p><div class="actions"><a class="button primary" href="{ARXIV}">arXiv abstract</a><a class="button" href="{PDF}">PDF</a><a class="button" href="{OPENREVIEW}">OpenReview</a></div></div><div class="card"><div class="kicker">Repository</div><p><a href="{REPO}">{REPO}</a></p><p>Training-free local XYZ copying for RGB-D instance segmentation, with a CPU reference implementation and stored evidence.</p><p><a href="{REPO}/blob/main/CITATION.cff">CITATION.cff ↗</a> · <a href="{REPO}/blob/main/NOTICE.md">provenance and terms ↗</a></p></div></div></section>
+<section class="section"><div class="wrap"><div class="eyebrow">BibTeX</div><pre><code>@inproceedings{{xiao2027invalid,
+  title         = {{Invalid Depth Is Not Missing Depth}},
+  author        = {{Xiao, Yucheng and Zhang, Tinghe and Xiang, Haojia and
+                   Chen, Shilei and Li, Jiaxing and Chen, Jiaheng}},
+  booktitle     = {{The Fifteenth International Conference on Learning Representations}},
+  year          = {{2027}},
+  eprint        = {{2612.37311}},
+  archivePrefix = {{arXiv}},
+  primaryClass  = {{cs.CV}},
+  url           = {{{ARXIV}}}
+}}</code></pre></div></section>
+<section class="section"><div class="wrap"><div class="eyebrow">Reproduction entry points</div><div class="site-map"><a href="{REPO}/blob/main/README.md#quick-start"><strong>Quick start</strong><span>Install the package and run the CPU example.</span></a><a href="{REPO}/blob/main/reproduce.py"><strong>Offline audit</strong><span>Rebuild stored numerical records and verify hashes.</span></a><a href="{REPO}/blob/main/docs/README.zh-CN.md"><strong>中文说明</strong><span>Chinese reproduction guide and links.</span></a><a href="demo.html"><strong>Browser demo</strong><span>Replay the selected Figure 3 window without a model download.</span></a></div></div></section>
+"""
+(SITE/"citation.html").write_text(citation+foot(),encoding="utf-8")
+
+faq = head("FAQ | ProxFill", "Frequently asked questions about ProxFill, RGB-D invalid-depth handling, the corruption protocol, and transfer conditions.", "faq.html", article_schema) + f"""
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / FAQ</div><div class="eyebrow">Reader guide</div><h1>Questions the paper answers.</h1><p>Short answers with links to the full paper and repository evidence.</p></section>
+<section class="section faq"><div class="wrap">
+<details open><summary>What is ProxFill?</summary><p>ProxFill is a training-free post-acquisition operation that copies a nearby valid XYZ triplet into an invalid pixel when the donor lies within a distance gate. It does not modify model weights.</p></details>
+<details><summary>Does ProxFill reconstruct the missing physical measurement?</summary><p>No. It changes the representation supplied to the downstream model. Sensor-native calibration or confidence screening can precede it. The paper states this distinction explicitly.</p></details>
+<details><summary>What does the corruption protocol model?</summary><p>It models observed connected hole shapes and spatial placement statistics. It does not claim to capture every material-dependent failure, including transparent or specular surfaces.</p></details>
+<details><summary>Why does image resolution matter?</summary><p>The gate is measured in pixels, so its physical footprint changes with resolution, focal length, and range. The HouseCat6D controls show partial recovery after scaling the gate.</p></details>
+<details><summary>Can I use ProxFill with any RGB-D model?</summary><p>The strongest claim is within pipelines whose input representation is affected by invalid XYZ. Models with explicit validity handling or different geometric representations need separate evaluation.</p></details>
+<details><summary>Where are the data and model weights?</summary><p>The repository does not redistribute benchmark archives or third-party weights. It contains the CPU reference implementation, stored records, audit scripts, and links to upstream sources.</p></details>\n<details><summary>Is ProxFill a 3D reconstruction or depth-completion model?</summary><p>No. It is a post-acquisition representation intervention for a frozen segmentation pipeline. The site uses 3D perception and reconstruction as related context, while the measured task is unseen-object instance segmentation.</p></details>
+</div></section>
+"""
+(SITE/"faq.html").write_text(faq+foot(),encoding="utf-8")
+
+# Keep the existing interactive Figure 3 page as a self-contained second entry point.
+demo_src = ROOT / "docs" / "index.html"
+demo = SITE / "demo.html"
+demo_text = demo_src.read_text(encoding="utf-8")
+demo_text = demo_text.replace(
+    '<title>ProxFill | Explore one real RGB-D frame</title>',
+    '<title>Interactive RGB-D demo | ProxFill</title>\n'
+    '<meta name="description" content="Interactive replay of ProxFill Figure 3: choose a pixel, vary the distance gate, and inspect the nearest measured XYZ donor.">\n'
+    f'<link rel="canonical" href="{BASE}demo.html">\n'
+    f'<meta property="og:image" content="{BASE}assets/method.png">'
+)
+demo.write_text(demo_text, encoding="utf-8")
+viewer_src = ROOT / "docs" / "results.html"
+viewer_text = viewer_src.read_text(encoding="utf-8")
+viewer_text = re.sub(
+    r'<title>[^<]+</title>',
+    '<title>Paired frame results | ProxFill</title>\n'
+    '<meta name="description" content="Offline paired frame viewer for ProxFill frozen-pipeline comparisons and RGB-D missing-depth robustness records.">\n'
+    f'<link rel="canonical" href="{BASE}results-viewer.html">',
+    viewer_text,
+    count=1,
+)
+(SITE / "results-viewer.html").write_text(viewer_text, encoding="utf-8")
+print("Wrote", len(list(SITE.glob("*.html"))), "HTML pages")
+

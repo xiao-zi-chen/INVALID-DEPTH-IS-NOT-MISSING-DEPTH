@@ -13,7 +13,7 @@
 
 <sup>*</sup> Corresponding author · Jiaheng Chen
 
-[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**PDF**](https://arxiv.org/pdf/2612.37311)　·　[**OpenReview**](https://openreview.net/forum?id=VBuqRJIIHa)　·　[**Interactive demo ↓**](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/index.html)　·　[**Results viewer ↓**](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/results.html)　·　[**中文**](docs/README.zh-CN.md)
+[**Project site**](https://xiao-zi-chen.github.io/ProxFill/)　·　[**arXiv:2612.37311**](https://arxiv.org/abs/2612.37311)　·　[**PDF**](https://arxiv.org/pdf/2612.37311)　·　[**OpenReview**](https://openreview.net/forum?id=VBuqRJIIHa)　·　[**Interactive demo ↓**](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/index.html)　·　[**Results viewer ↓**](https://github.com/xiao-zi-chen/ProxFill/raw/refs/heads/main/docs/results.html)　·　[**中文**](docs/README.zh-CN.md)
 
 [Quick start](#quick-start)　/　[Evidence](#what-changes)　/　[Reproduction](#reproduce-the-results)　/　[Limitations](#when-to-be-careful)　/　[Citation](#citation)
 

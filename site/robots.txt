@@ -1,0 +1,3 @@
+﻿User-agent: *
+Allow: /
+Sitemap: https://xiao-zi-chen.github.io/ProxFill/sitemap.xml

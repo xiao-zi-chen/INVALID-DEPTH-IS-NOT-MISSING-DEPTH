@@ -1,0 +1,16 @@
+WEBVTT
+
+00:00.000 --> 00:02.500
+ProxFill: Invalid Depth Is Not Missing Depth. ICLR 2027.
+
+00:02.500 --> 00:05.500
+The method keeps measured XYZ values and fills an invalid pixel only from a nearby valid donor.
+
+00:05.500 --> 00:08.500
+The same frozen checkpoint receives the original zero encoding or the local XYZ assignment.
+
+00:08.500 --> 00:11.000
+The reported gains are within the evaluated frozen pipelines and corruption settings.
+
+00:11.000 --> 00:13.500
+Read the paper, run the interactive demo, and inspect the paired records.

@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Method | ProxFill</title>
+<meta name="description" content="How ProxFill handles invalid RGB-D depth as organized XYZ, with local donor selection, a distance gate, and explicit scope.">
+<meta name="keywords" content="RGB-D, invalid-depth encoding, missing depth, organized XYZ point cloud, unseen object instance segmentation, depth corruption, ProxFill, local geometric support, frozen checkpoint, robustness evaluation, 3D perception, depth sensing, time-of-flight, LiDAR, structured light, 3D reconstruction input representation">
+<meta name="author" content="Yucheng Xiao, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, and Jiaheng Chen">
+<link rel="canonical" href="https://xiao-zi-chen.github.io/ProxFill/method.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Method | ProxFill">
+<meta property="og:description" content="How ProxFill handles invalid RGB-D depth as organized XYZ, with local donor selection, a distance gate, and explicit scope.">
+<meta property="og:url" content="https://xiao-zi-chen.github.io/ProxFill/method.html">
+<meta property="og:image" content="https://xiao-zi-chen.github.io/ProxFill/assets/example.png">
+<meta property="og:image:alt" content="RGB-D frames comparing published invalid-depth handling with ProxFill">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Method | ProxFill">
+<meta name="twitter:description" content="How ProxFill handles invalid RGB-D depth as organized XYZ, with local donor selection, a distance gate, and explicit scope.">
+<meta name="twitter:image" content="https://xiao-zi-chen.github.io/ProxFill/assets/example.png">
+<link rel="stylesheet" href="assets/site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ScholarlyArticle","@id":"https://arxiv.org/abs/2612.37311","name":"Invalid Depth Is Not Missing Depth","headline":"Invalid Depth Is Not Missing Depth","url":"https://arxiv.org/abs/2612.37311","sameAs":["https://arxiv.org/abs/2612.37311","https://arxiv.org/pdf/2612.37311","https://openreview.net/forum?id=VBuqRJIIHa"],"datePublished":"2026-12-22","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},"author":[{"@type":"Person","name":"Yucheng Xiao"},{"@type":"Person","name":"Tinghe Zhang"},{"@type":"Person","name":"Haojia Xiang"},{"@type":"Person","name":"Shilei Chen"},{"@type":"Person","name":"Jiaxing Li,"},{"@type":"Person","name":"Jiaheng Chen"}],"keywords":["RGB-D","invalid depth","organized XYZ","unseen object instance segmentation","ProxFill"],"abstract":"Common RGB-D pipelines encode invalid depth as XYZ=(0,0,0). ProxFill copies a nearby valid XYZ triplet within a distance gate and evaluates robustness under observed missing-depth patterns.","codeRepository":"https://github.com/xiao-zi-chen/ProxFill"},{"@type":"SoftwareSourceCode","name":"ProxFill","codeRepository":"https://github.com/xiao-zi-chen/ProxFill","url":"https://github.com/xiao-zi-chen/ProxFill","programmingLanguage":"Python","runtimePlatform":"Python 3.10+","softwareVersion":"1.0.0","citation":"https://arxiv.org/abs/2612.37311"}]}</script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="topbar"><div class="wrap topbar-inner">
+<a class="brand" href="index.html">Prox<span>Fill</span></a>
+<nav aria-label="Primary navigation">
+<a href="index.html">Overview</a>
+<a href="method.html">Method</a>
+<a href="results.html">Results</a>
+<a href="demo.html">Live demo</a>
+<a href="citation.html">Citation</a>
+<a href="https://github.com/xiao-zi-chen/ProxFill">Code ↗</a>
+</nav>
+</div></header>
+<main id="main">
+
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Method</div><div class="eyebrow">Input representation</div><h1>Local support for invalid XYZ.</h1><p>ProxFill tests whether a segmentation pipeline's response changes when missing observations are represented as nearby measured geometry instead of a camera-origin sentinel.</p></section>
+<section class="section"><div class="wrap"><div class="figure"><img src="assets/method.png" alt="ProxFill method architecture and local nearest-point analysis"><p class="caption">A shared RGB image and one frozen model receive either zero XYZ or ProxFill's gated local XYZ assignment.</p></div></div></section>
+<section class="section"><div class="wrap split">
+<div><div class="eyebrow">01 · Confound</div><h2>Zero is a coordinate, not an absence.</h2><p>Many organized RGB-D loaders encode invalid pixels as <code>XYZ=(0,0,0)</code>. A point-cloud model may therefore process an artificial cluster at the camera origin. The paper separates that encoding effect from downstream architecture by comparing inputs to the same frozen checkpoint.</p><p class="note">The broader context includes RGB-D 3D perception and the input representation used before tasks such as reconstruction. ProxFill itself evaluates unseen-object segmentation and does not claim to reconstruct a missing surface.</p></div>
+<div class="card"><div class="kicker">Representation contract</div><p><strong>Valid return</strong> · finite XYZ with positive Z</p><p><strong>Invalid return</strong> · excluded from donor support</p><p><strong>Output</strong> · measured values preserved, gated copies inserted only at invalid targets</p></div>
+</div></section>
+<section class="section"><div class="wrap split">
+<div><div class="eyebrow">02 · Intervention</div><h2>Copy a local measured triplet.</h2><p>For an invalid target pixel <code>p</code>, choose a nearest valid donor <code>q</code> in the original support mask. If <code>d(p,q) ≤ τ</code>, assign the donor's complete XYZ vector. If the gate is exceeded, retain the original invalid encoding.</p><pre><code>support = (xyz[2] &gt; 0) &amp; finite(xyz).all(axis=0)
+donor = nearest_original_valid_pixel(target, support)
+filled[target] = xyz[:, donor]       if distance &lt;= tau
+filled[target] = xyz[:, target]      otherwise</code></pre></div>
+<div class="card"><div class="kicker">Why complete XYZ?</div><p>It is a minimal post-hoc operation that preserves the recorded donor measurement. A target-ray reprojection control gives similar segmentation scores in the paper, supporting locality as the central factor rather than a unique reconstruction rule.</p></div>
+</div></section>
+<section class="section"><div class="wrap">
+<div class="eyebrow">03 · Evaluation</div><h2>Corruptions that preserve observed structure.</h2>
+<p>The protocol samples connected hole shapes and placement statistics from observed missing-depth frames. A separate transfer experiment builds both components only from 120 ARID10 development frames before applying the generator to OSD and held-out OCID. The paper also reports real ToF and outdoor LiDAR controls.</p>
+<div class="grid"><article class="card"><div class="kicker">Structured holes</div><p>Connected components and spatial placement are sampled instead of independent i.i.d. pixels.</p></article><article class="card"><div class="kicker">Source transfer</div><p>The independent-source experiment excludes target collections from both the shape bank and placement prior.</p></article><article class="card"><div class="kicker">Mechanistic control</div><p>A fixed fill mask and fixed XYZ multiset are shuffled to test whether local image–geometry correspondence matters.</p></article></div>
+</div></section>
+<section id="limitations" class="section"><div class="wrap"><div class="eyebrow">Limitations</div><h2>What the method does not claim.</h2><ul class="list">
+<li><strong>Not raw sensor reconstruction.</strong><span>Sensor-native confidence checks, calibration, or material-specific failure models can precede ProxFill.</span></li>
+<li><strong>Not scale invariant.</strong><span>The pixel gate depends on image resolution, intrinsics, and object distance. HouseCat6D scale controls recover only part of the VGA boundary gap.</span></li>
+<li><strong>Not a universal segmentation guarantee.</strong><span>Donors can cross object boundaries, and pipelines with explicit validity handling need their own evaluation.</span></li>
+<li><strong>Not a material model.</strong><span>Transparent and specular failures can be material-dependent. The paper reports this limitation explicitly.</span></li>
+</ul></div></section>
+</main>
+<footer class="footer"><div class="wrap footer-row">
+<span>ProxFill · Invalid Depth Is Not Missing Depth · ICLR 2027</span>
+<span><a href="https://arxiv.org/abs/2612.37311">arXiv:2612.37311</a> · <a href="https://github.com/xiao-zi-chen/ProxFill">GitHub</a> · <a href="https://openreview.net/forum?id=VBuqRJIIHa">OpenReview</a></span>
+</div></footer>
+</body></html>
