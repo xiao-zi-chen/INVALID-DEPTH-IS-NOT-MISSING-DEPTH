@@ -1,4 +1,4 @@
-<!doctype html>
+﻿<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -15,8 +15,8 @@
 <meta property="og:title" content="Learn ProxFill | Interactive RGB-D teaching demo">
 <meta property="og:description" content="Click a real OSD window, change the gate, and inspect the nearest measured XYZ donor.">
 <meta property="og:url" content="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/learn.html">
-<meta property="og:image" content="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo-poster.png">
-<link rel="stylesheet" href="assets/site.css">
+<meta property="og:image" content="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/proxfill-demo-poster.png">
+<link rel="stylesheet" href="site.css">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Learn ProxFill: interactive RGB-D donor decision","description":"Interactive teaching demo for invalid-depth encoding and local XYZ support using the OSD learn21 window.","url":"https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/learn.html","learningResourceType":"Interactive visualization","isPartOf":{"@id":"https://arxiv.org/abs/2612.37311"},"keywords":["RGB-D","organized XYZ","invalid depth","missing-depth corruption","3D perception","unseen object instance segmentation","depth sensing"]}</script>
 <style>
 .learn-grid{display:grid;grid-template-columns:minmax(0,1.35fr) minmax(280px,.65fr);gap:18px;align-items:start}
@@ -40,9 +40,9 @@
 <nav aria-label="Primary navigation"><a href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/">Project site</a><a href="https://arxiv.org/abs/2612.37311">Paper</a><a href="https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH">Code</a></nav></div></header><main id="main">
 
 <section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Learn</div>
-<div class="eyebrow">ICLR 2027 accepted · teaching demo</div>
+<div class="eyebrow">ICLR 2027 accepted 路 teaching demo</div>
 <h1>See one missing-depth decision.</h1>
-<p>This interactive lesson replays the same 41 × 19 OSD learn21 window used in the paper's Figure 3 analysis. Click a target, change the distance gate, and inspect the donor coordinates.</p>
+<p>This interactive lesson replays the same 41 脳 19 OSD learn21 window used in the paper's Figure 3 analysis. Click a target, change the distance gate, and inspect the donor coordinates.</p>
 <div class="note"><strong>Why this matters.</strong> A missing observation is represented as a zero XYZ sentinel in the baseline. ProxFill changes the representation supplied to the frozen model by copying only from the original measured support.</div></section>
 <section class="section"><div class="wrap"><div class="learn-grid">
 <div class="card"><canvas id="case-grid" width="820" height="380" tabindex="0" aria-label="Interactive 41 by 19 OSD depth window"></canvas>
@@ -52,7 +52,7 @@
 <p class="video-caption">Keyboard users can focus the grid and use the arrow keys. Click any cell to inspect its nearest recorded donor.</p></div>
 <div class="card decision" aria-live="polite"><div class="kicker">Selected target</div><h2 id="target-label">(215, 176)</h2><p id="decision-status">Copy the full XYZ triplet</p><p id="decision-distance" class="mono">d approximately 5.79 <= 8 px</p><pre id="decision-xyz"><code>XYZ = (-0.218, -0.120, 1.045) m</code></pre><p id="decision-note">The same donor triplet is copied without reprojecting it.</p><hr><div class="kicker">Window counters</div><div class="grid"><div><div id="donor-count" class="metric">302</div><div class="metric-label">candidate targets</div></div><div><div id="filled-count" class="metric">297</div><div class="metric-label">inside gate</div></div><div><div id="remaining-count" class="metric orange">5</div><div class="metric-label">outside gate</div></div></div></div>
 </div></div></section>
-<section class="section"><div class="wrap"><div class="section-header"><div><div class="eyebrow">Concrete case video</div><h2>Follow one real OSD donor decision</h2></div><p>The 15-second clip uses the actual learn21 window, compares zero encoding with tau=8 ProxFill, and shows the frozen-UCN case.</p></div><video controls preload="metadata" poster="assets/proxfill-demo-poster.png"><source src="assets/proxfill-demo.mp4" type="video/mp4"><track kind="captions" srclang="en" src="assets/proxfill-demo.vtt" label="English" default>Your browser does not support the video element.</video></div></section>
+<section class="section"><div class="wrap"><div class="section-header"><div><div class="eyebrow">Concrete case video</div><h2>Follow one real OSD donor decision</h2></div><p>The 15-second clip uses the actual learn21 window, compares zero encoding with tau=8 ProxFill, and shows the frozen-UCN case.</p></div><video controls preload="metadata" poster="proxfill-demo-poster.png"><source src="proxfill-demo.mp4" type="video/mp4"><track kind="captions" srclang="en" src="proxfill-demo.vtt" label="English" default>Your browser does not support the video element.</video></div></section>
 <section class="section"><div class="wrap"><div class="section-header"><div><div class="eyebrow">Lesson plan</div><h2>Three ideas to carry into a new pipeline.</h2></div><p>This page is a compact teaching aid for RGB-D, organized point clouds, depth sensing, and robustness evaluation.</p></div>
 <div class="grid"><article class="card"><div class="metric">01</div><h3>Invalid is a state</h3><p>Zero XYZ is a coordinate that a point-cloud consumer can process. It is not an explicit absence marker.</p></article><article class="card"><div class="metric orange">02</div><h3>Locality is a condition</h3><p>The donor distance is measured in the sampling domain. A gate that transfers across image scales needs calibration.</p></article><article class="card"><div class="metric">03</div><h3>Controls isolate the claim</h3><p>Fixed checkpoints, fixed support masks, and shuffled donor controls test which part of the input operation matters.</p></article></div></section>
 <section class="section"><div class="wrap split"><div><div class="eyebrow">From this lesson to the paper</div><h2>Read the full evidence.</h2><p>The paper covers frozen UCN and MSMFormer comparisons, observed missing-region corruption, source-transfer controls, resolution scaling, ToF data, and outdoor LiDAR locality.</p><div class="actions"><a class="button primary" href="https://arxiv.org/abs/2612.37311">Read arXiv</a><a class="button" href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/results.html">Browse results</a><a class="button" href="https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/demo.html">Open Figure 3 replay</a></div></div><div class="card"><div class="kicker">Teaching terminology</div><span class="tag">RGB-D perception</span><span class="tag">organized XYZ</span><span class="tag">invalid-depth encoding</span><span class="tag">missing-depth corruption</span><span class="tag">3D point cloud</span><span class="tag">frozen checkpoint</span><span class="tag">unseen object segmentation</span><span class="tag">depth robustness</span><span class="tag">local geometric support</span><span class="tag">ToF</span><span class="tag">LiDAR</span></div></div></section>
@@ -106,4 +106,4 @@ document.getElementById("select-r").onclick=()=>select(20,9);
 document.getElementById("reset").onclick=()=>{ gateInput.value=8; select(17,9); };
 update();
 </script>
-</main><footer class="footer"><div class="wrap footer-row"><span>ProxFill · Invalid Depth Is Not Missing Depth · ICLR 2027</span><span><a href="https://arxiv.org/abs/2612.37311">arXiv:2612.37311</a> · <a href="https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH">GitHub</a> · <a href="https://openreview.net/forum?id=VBuqRJIIHa">OpenReview</a></span></div></footer></body></html>
+</main><footer class="footer"><div class="wrap footer-row"><span>ProxFill 路 Invalid Depth Is Not Missing Depth 路 ICLR 2027</span><span><a href="https://arxiv.org/abs/2612.37311">arXiv:2612.37311</a> 路 <a href="https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH">GitHub</a> 路 <a href="https://openreview.net/forum?id=VBuqRJIIHa">OpenReview</a></span></div></footer></body></html>
