@@ -38,6 +38,12 @@ The video follows one real OSD learn21 window. It contrasts zero XYZ encoding wi
 
 *The geometric insert is explicitly an explanatory model. It is not a sensor scan or a new measurement.*
 
+## Terminology and search guide
+
+The project is indexed under **RGB-D perception**, **invalid depth encoding**, **missing depth**, **zero XYZ**, **camera-origin sentinel**, **organized XYZ point clouds**, **point-cloud input representation**, **local geometric support**, **nearest valid pixel**, **training-free post-acquisition processing**, **frozen RGB-D models**, **unseen-object instance segmentation**, **structured missingness**, **missing-depth robustness**, **sensor-corruption protocols**, **depth-hole filling**, **depth inpainting controls**, **active stereo**, **structured light**, **time-of-flight (ToF)**, **LiDAR range images**, and **3D reconstruction input**.
+
+These terms describe the paper's problem, representation, evaluation, and sensor context. ProxFill remains a post-acquisition intervention for frozen segmentation pipelines. It is not a raw sensor reconstruction, learned depth-completion, or universal 3D surface-reconstruction method. See the [controlled terminology file](docs/TERMINOLOGY.md) and the [online glossary](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/glossary.html) for the full scope and Chinese retrieval terms.
+
 ## Quick start
 
 Clone once. Python 3.10+ runs the input operation on CPU. The only runtime dependencies are NumPy and OpenCV.

@@ -1,4 +1,4 @@
-﻿from pathlib import Path
+from pathlib import Path
 import re
 import json
 
@@ -12,6 +12,28 @@ REPO = "https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH"
 OPENREVIEW = "https://openreview.net/forum?id=VBuqRJIIHa"
 BASE = "https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/"
 AUTHORS = "Yucheng Xiao, Tinghe Zhang, Haojia Xiang, Shilei Chen, Jiaxing Li, and Jiaheng Chen"
+ABSTRACT = ("Common RGB-D pipelines can encode an invalid depth return as XYZ=(0,0,0), "
+            "turning an absence into a camera-origin point. ProxFill is a training-free "
+            "post-acquisition intervention that copies one nearby valid XYZ triplet into "
+            "an invalid pixel within a distance gate while preserving measured support. "
+            "The paper studies structured missing-depth corruption and robustness within "
+            "the evaluated frozen RGB-D segmentation pipelines.")
+KEYWORDS = [
+    "ProxFill", "Invalid Depth Is Not Missing Depth", "RGB-D perception", "RGBD perception",
+    "depth sensing", "invalid depth encoding", "missing depth", "missing-depth robustness",
+    "invalid depth handling", "zero-depth sentinel", "camera-origin sentinel", "XYZ=(0,0,0)",
+    "zero XYZ", "organized XYZ", "organized point cloud", "point-cloud input representation",
+    "depth map to XYZ", "local XYZ support", "nearest valid pixel", "distance-gated filling",
+    "training-free post-acquisition processing", "frozen RGB-D model", "frozen checkpoint",
+    "unseen object instance segmentation", "unseen object segmentation", "RGB-D instance segmentation",
+    "3D vision", "3D perception", "depth hole filling", "depth completion", "depth inpainting",
+    "sensor corruption", "structured missingness", "corruption protocol", "robustness evaluation",
+    "reproducible benchmarking", "image-geometry correspondence", "active stereo", "structured light",
+    "time-of-flight", "ToF", "LiDAR", "range image", "3D reconstruction input", "camera calibration",
+    "resolution-aware gate", "OSD", "OCID", "HouseCat6D", "UCN", "MSMFormer", "ClearGrasp",
+    "ICLR 2027", "arXiv:2612.37311"
+]
+KEYWORD_META = ", ".join(KEYWORDS)
 
 def head(title, description, path="", schema=None):
     url = BASE + path
@@ -24,7 +46,14 @@ def head(title, description, path="", schema=None):
 <title>{title}</title>
 <meta name="description" content="{description}">
 <meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
-<meta name="keywords" content="ProxFill, Invalid Depth Is Not Missing Depth, RGB-D, invalid depth encoding, missing depth robustness, organized XYZ point cloud, camera-origin sentinel, zero XYZ, nearest valid pixel, local geometric support, frozen checkpoint, frozen RGB-D segmentation, unseen object instance segmentation, depth corruption, structured missingness, depth completion, depth inpainting, 3D perception, point-cloud representation, sensor failure, active stereo, structured light, time-of-flight, ToF, LiDAR, 3D reconstruction input, OSD, OCID, HouseCat6D, UCN, MSMFormer, ClearGrasp, reproducible benchmarking, ICLR 2027, arXiv:2612.37311">
+<meta name="keywords" content="{KEYWORD_META}">
+<meta name="subject" content="RGB-D depth representation, organized XYZ point clouds, unseen-object instance segmentation, and robustness evaluation">
+<meta name="classification" content="Computer vision; RGB-D perception; 3D point-cloud input representation; depth sensing">
+<meta name="citation_keywords" content="{KEYWORD_META}">
+<meta name="DC.title" content="Invalid Depth Is Not Missing Depth">
+<meta name="DC.creator" content="{AUTHORS}">
+<meta name="DC.subject" content="{KEYWORD_META}">
+<meta name="DC.language" content="en">
 <meta name="author" content="{AUTHORS}">
 <meta name="citation_title" content="Invalid Depth Is Not Missing Depth">
 <meta name="citation_author" content="Yucheng Xiao">
@@ -40,9 +69,12 @@ def head(title, description, path="", schema=None):
 <meta name="citation_abstract_html_url" content="{ARXIV}">
 <link rel="canonical" href="{url}">
 <link rel="alternate" type="application/pdf" href="{PDF}">
+<link rel="alternate" type="text/plain" href="{BASE}llms.txt" title="Machine-readable project summary">
+<link rel="alternate" type="text/plain" href="{BASE}llms-full.txt" title="Machine-readable project details">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ProxFill">
 <meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
@@ -68,6 +100,7 @@ def head(title, description, path="", schema=None):
 <a href="learn.html">Learn</a>
 <a href="demo.html">Live demo</a>
 <a href="citation.html">Citation</a>
+<a href="glossary.html">Glossary</a>
 <a href="{REPO}">Code ↗</a>
 </nav>
 </div></header>
@@ -91,14 +124,20 @@ article_schema = {
          "datePublished":"2026-12-22","publicationStatus":"Accepted at ICLR 2027","award":"Accepted at ICLR 2027","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},"publisher":{"@type":"Organization","name":"International Conference on Learning Representations","url":"https://iclr.cc/"},
          "mainEntityOfPage":BASE,"image":BASE+"assets/example.png",
          "author":[{"@type":"Person","name":x} for x in ["Yucheng Xiao","Tinghe Zhang","Haojia Xiang","Shilei Chen","Jiaxing Li","Jiaheng Chen"]],
-         "keywords":["RGB-D","invalid depth","missing-depth robustness","organized XYZ","unseen object instance segmentation","ProxFill","depth completion","3D perception"],
-         "abstract":"Common RGB-D pipelines encode invalid depth as XYZ=(0,0,0). ProxFill copies a nearby valid XYZ triplet within a distance gate and evaluates robustness under observed missing-depth patterns.",
+         "keywords":KEYWORDS,
+         "abstract":ABSTRACT,
+         "inLanguage":"en", "isAccessibleForFree":True,
+         "genre":"computer vision research article",
+         "about":[{"@type":"Thing","name":term} for term in ["RGB-D perception", "invalid depth encoding", "organized XYZ point clouds", "unseen object instance segmentation", "missing-depth robustness"]],
+         "identifier":["arXiv:2612.37311", ARXIV],
          "codeRepository":REPO},
         {"@type":"SoftwareSourceCode","name":"ProxFill","codeRepository":REPO,"url":REPO,
          "programmingLanguage":"Python","runtimePlatform":"Python 3.10+","softwareVersion":"1.0.0",
-         "citation":ARXIV},
+         "description":"Training-free local XYZ copying for invalid RGB-D depth inputs in frozen unseen-object segmentation pipelines.",
+         "keywords":KEYWORDS, "isAccessibleForFree":True, "citation":ARXIV},
         {"@type":"VideoObject","name":"ProxFill case video: Invalid Depth Is Not Missing Depth",
          "description":"A real OSD case video showing zero XYZ encoding, local donor selection, a labelled geometric schematic, and frozen-pipeline evidence.",
+         "keywords":["RGB-D", "invalid depth", "zero XYZ", "organized point cloud", "local XYZ donor", "unseen object segmentation"],
          "thumbnailUrl":BASE+"assets/proxfill-demo-poster.png","contentUrl":BASE+"assets/proxfill-demo.mp4",
          "uploadDate":"2026-12-27","duration":"PT36S","isPartOf":{"@type":"ScholarlyArticle","@id":ARXIV}}
     ]
@@ -253,6 +292,25 @@ faq = head("FAQ | ProxFill", "Frequently asked questions about ProxFill, RGB-D i
 """
 (SITE/"faq.html").write_text(faq+foot(),encoding="utf-8")
 
+glossary_schema = {
+    "@context": "https://schema.org",
+    "@type": "DefinedTermSet",
+    "@id": BASE + "glossary.html",
+    "name": "ProxFill terminology and scope",
+    "description": "A controlled vocabulary for invalid RGB-D depth, organized XYZ point clouds, missing-depth robustness, and unseen-object instance segmentation.",
+    "url": BASE + "glossary.html",
+    "inLanguage": ["en", "zh-CN"],
+    "isPartOf": {"@id": ARXIV},
+    "hasDefinedTerm": [{"@type": "DefinedTerm", "name": term, "inDefinedTermSet": BASE + "glossary.html"} for term in KEYWORDS]
+}
+glossary = head("Glossary | ProxFill RGB-D depth terminology", "Terminology and scope for invalid RGB-D depth, organized XYZ point clouds, missing-depth robustness, and unseen-object instance segmentation.", "glossary.html", glossary_schema) + f"""
+<section class="wrap page-head"><div class="breadcrumbs"><a href="index.html">ProxFill</a> / Glossary</div><div class="eyebrow">Terminology and scope</div><h1>Search the paper by the concepts it evaluates.</h1><p>This page maps common descriptions of the same technical problem to the terminology used in <em>Invalid Depth Is Not Missing Depth</em>. It is a reader guide for RGB-D perception, organized point-cloud input handling, and frozen-pipeline robustness.</p></section>
+<section class="section"><div class="wrap split"><div><div class="eyebrow">Core problem</div><h2>Invalid depth is an input representation.</h2><p>RGB-D loaders may represent a missing depth return as a zero XYZ triplet, a camera-origin sentinel, a zero-depth point, or an invalid organized point-cloud entry. These phrases refer to the encoding issue studied by the paper. The measured task is unseen-object instance segmentation with RGB-D inputs.</p></div><div class="card"><div class="kicker">Canonical identifiers</div><p><strong>Paper</strong> ? <a href="{ARXIV}">arXiv:2612.37311</a></p><p><strong>Method</strong> ? ProxFill, a training-free post-acquisition local XYZ intervention</p><p><strong>Venue</strong> ? ICLR 2027</p></div></div></section>
+<section class="section"><div class="wrap"><div class="eyebrow">Related expressions</div><h2>Use the precise phrase for the intended question.</h2><div class="grid"><article class="card"><div class="kicker">Input representation</div><p>invalid depth encoding ? missing depth ? depth holes ? zero XYZ ? XYZ=(0,0,0) ? camera-origin sentinel ? organized XYZ ? organized point cloud ? depth map to XYZ ? point-cloud input representation</p></article><article class="card"><div class="kicker">Operation</div><p>local XYZ support ? nearest valid pixel ? distance-gated filling ? post-acquisition processing ? training-free depth handling ? measured-support preservation ? frozen checkpoint intervention</p></article><article class="card"><div class="kicker">Evaluation</div><p>missing-depth robustness ? structured missingness ? sensor-corruption protocol ? robustness benchmarking ? image-geometry correspondence ? resolution-aware gate ? Object-F ? Boundary-F</p></article><article class="card"><div class="kicker">Sensors and context</div><p>RGB-D perception ? active stereo ? structured light ? time-of-flight (ToF) ? LiDAR range image ? depth sensing ? 3D vision ? 3D reconstruction input</p></article><article class="card"><div class="kicker">Tasks and systems</div><p>unseen object segmentation ? RGB-D instance segmentation ? frozen RGB-D model ? UCN ? MSMFormer ? OSD ? OCID ? HouseCat6D ? ClearGrasp</p></article><article class="card"><div class="kicker">?????</div><p>?????? ? ???? ? RGB-D ?? ? ?? XYZ ?? ? ??????? ? ???? ? ??????? ? ???????? ? ????? ? ?????? ? ??????</p></article></div></div></section>
+<section class="section"><div class="wrap"><div class="eyebrow">Boundaries</div><h2>What these terms do not imply.</h2><p class="quote">ProxFill is not a learned depth-completion model, raw ToF reconstruction system, LiDAR completion network, or universal 3D surface-reconstruction method. The paper studies how a frozen downstream model receives invalid organized XYZ and scopes its robustness claims to the evaluated pipelines, resolutions, materials, and missingness regimes.</p><div class="actions"><a class="button primary" href="method.html">Read method and limitations</a><a class="button" href="results.html">Inspect frozen-pipeline controls</a><a class="button" href="citation.html">Get the canonical citation</a></div></div></section>
+"""
+(SITE / "glossary.html").write_text(glossary + foot(), encoding="utf-8")
+
 # Keep the existing interactive Figure 3 page as a self-contained second entry point.
 demo_src = ROOT / "docs" / "index.html"
 demo = SITE / "demo.html"
@@ -283,5 +341,13 @@ viewer_text = viewer_text.replace(
     1,
 )
 (SITE / "results-viewer.html").write_text(viewer_text, encoding="utf-8")
+sitemap_urls = ["index.html", "method.html", "results.html", "learn.html", "demo.html", "results-viewer.html", "citation.html", "faq.html", "glossary.html"]
+sitemap = ["<?xml version=\"1.0\" encoding=\"UTF-8\"?>", '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+for page in sitemap_urls:
+    priority = "1.0" if page == "index.html" else ("0.9" if page in {"method.html", "results.html", "glossary.html"} else "0.8")
+    suffix = "" if page == "index.html" else page
+    sitemap.append(f"  <url><loc>{BASE}{suffix}</loc><lastmod>2026-12-27</lastmod><priority>{priority}</priority></url>")
+sitemap.append("</urlset>")
+(SITE / "sitemap.xml").write_text("\n".join(sitemap) + "\n", encoding="utf-8")
 print("Wrote", len(list(SITE.glob("*.html"))), "HTML pages")
 

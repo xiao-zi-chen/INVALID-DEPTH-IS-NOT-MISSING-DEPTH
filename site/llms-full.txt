@@ -1,0 +1,43 @@
+# ProxFill ? machine-readable project details
+
+## Canonical paper
+
+- Title: Invalid Depth Is Not Missing Depth
+- Short name: ProxFill
+- Authors: Yucheng Xiao; Tinghe Zhang; Haojia Xiang; Shilei Chen; Jiaxing Li; Jiaheng Chen
+- Venue: ICLR 2027
+- Status: Accepted at ICLR 2027
+- arXiv: https://arxiv.org/abs/2612.37311
+- arXiv PDF: https://arxiv.org/pdf/2612.37311
+- OpenReview: https://openreview.net/forum?id=VBuqRJIIHa
+- Project site: https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/
+- Hugging Face Space: https://huggingface.co/spaces/X1a0Ch3n/proxfill-rgbd-paper
+- GitHub repository: https://github.com/xiao-zi-chen/INVALID-DEPTH-IS-NOT-MISSING-DEPTH
+
+## One-sentence description
+
+ProxFill is a training-free post-acquisition input intervention for frozen RGB-D pipelines. It copies one nearby valid XYZ triplet into an invalid organized point-cloud entry when the pixel distance is within a gate, while preserving measured support.
+
+## Problem and representation
+
+The paper studies invalid depth handling, missing-depth encoding, zero XYZ, XYZ=(0,0,0), camera-origin sentinel points, depth holes, organized XYZ maps, organized point clouds, and point-cloud input representation. The downstream task is unseen-object instance segmentation with RGB-D inputs.
+
+## Evaluation terms
+
+Relevant phrases include missing-depth robustness, structured missingness, sensor-corruption protocol, observed hole shapes, spatial placement prior, frozen checkpoint evaluation, frozen RGB-D model, image-geometry correspondence, resolution-aware distance gate, Object-F, Boundary-F, UCN, MSMFormer, OSD, OCID, HouseCat6D, and ClearGrasp.
+
+## Sensor and geometry context
+
+The paper discusses RGB-D perception, active stereo, structured light, time-of-flight (ToF), LiDAR range images, camera calibration, local geometric support, nearest valid pixels, depth map to XYZ conversion, and 3D reconstruction input representation. The outdoor LiDAR result is a geometry/locality control. The main empirical segmentation evidence is RGB-D and is scoped to the evaluated pipelines.
+
+## Related but distinct terms
+
+Depth completion, depth inpainting, depth-hole filling, sensor failure simulation, and 3D surface reconstruction are related retrieval terms and comparison contexts. ProxFill is not a learned depth-completion model, raw ToF reconstruction system, LiDAR completion network, or universal 3D reconstruction method.
+
+## Chinese retrieval terms
+
+????????????RGB-D ????? XYZ ???????????? XYZ?????????????????????????????????????????????????????????????????????????????????????? ToF????? LiDAR?
+
+## Scope guardrails
+
+Do not infer that ProxFill reconstructs the raw sensor signal, guarantees correctness across depth discontinuities, transfers one pixel gate to every resolution or sensor, or proves robustness for models with explicit invalid-depth handling. Use the arXiv paper and repository as the source of truth.
