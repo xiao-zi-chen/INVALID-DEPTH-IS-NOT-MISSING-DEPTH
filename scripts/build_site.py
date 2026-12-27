@@ -117,7 +117,11 @@ index = head("ProxFill | Invalid Depth Is Not Missing Depth",
 <p class="hero-context">Diagnostic input intervention · organized XYZ · frozen RGB-D model</p>
 <div class="note"><strong>Accepted at ICLR 2027.</strong> The public arXiv record lists the paper as accepted and links the final public version.</div>
 </div>
-<div class="hero-art"><img src="assets/example.png" alt="Three RGB-D examples comparing missing depth, published handling, and ProxFill"></div>
+<div class="hero-art" aria-label="Visual summary of the paper">
+<figure class="hero-figure hero-figure-main"><img src="assets/example.png" alt="Real OSD RGB-D examples comparing no depth return, published handling, and ProxFill"><figcaption>Real OSD examples · published vs ProxFill</figcaption></figure>
+<figure class="hero-figure"><img src="assets/method.png" alt="ProxFill method diagram with a frozen UCN and local XYZ donor"><figcaption>Method · frozen UCN</figcaption></figure>
+<figure class="hero-figure"><img src="assets/geometry-schematic.png" alt="Labelled geometric schematic for the ProxFill distance gate"><figcaption>Geometry · τ = 8 px</figcaption></figure>
+</div>
 </section>
 
 <section class="section"><div class="wrap">
