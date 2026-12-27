@@ -33,9 +33,13 @@
 
 ## 具体案例视频
 
-[![打开 37.5 秒 OSD 案例演示](../site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
+[![打开 36 秒 OSD 案例演示](../site/assets/proxfill-demo-poster.png)](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)
 
-视频使用真实的 OSD learn21 窗口，依次对比零 XYZ 编码和 `tau=8` 像素的 ProxFill，展示供体坐标与超出距离门限的目标，最后给出冻结 UCN 的定性结果。[在项目主页观看](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)，或下载仓库中的 [MP4 文件](../site/assets/proxfill-demo.mp4)。生成脚本为 [`scripts/build_demo_video.py`](../scripts/build_demo_video.py)。
+视频使用真实的 OSD learn21 窗口，依次对比零 XYZ 编码和 `tau=8` 像素的 ProxFill，展示供体坐标与超出距离门限的目标，加入明确标注的几何示意，最后给出冻结 UCN 的定性结果。[在项目主页观看](https://xiao-zi-chen.github.io/INVALID-DEPTH-IS-NOT-MISSING-DEPTH/assets/proxfill-demo.mp4)，或下载仓库中的 [MP4 文件](../site/assets/proxfill-demo.mp4)。生成脚本为 [`scripts/build_case_video_v3.py`](../scripts/build_case_video_v3.py)。
+
+![相机原点零 XYZ 和局部供体的几何示意](assets/geometry-schematic.png)
+
+*几何段是为了解释表示方式的示意模型，不是传感器扫描或新增测量。*
 
 图 3 在同一帧上展示两种输入如何改变特征与预测。固定 RGB、模型权重、聚类种子和 80% 过滤阈值时，零值输入留下一个掩码，局部复制留下三个。附录 D 另列打乱同一批 XYZ 向量的对照。
 

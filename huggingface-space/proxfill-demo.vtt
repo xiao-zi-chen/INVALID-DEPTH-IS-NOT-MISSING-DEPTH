@@ -1,0 +1,22 @@
+WEBVTT
+
+00:00.000 --> 00:04.000
+Invalid Depth Is Not Missing Depth. ProxFill is a training-free input intervention for frozen RGB-D segmentation.
+
+00:04.000 --> 00:10.000
+A real OSD frame keeps the RGB image, target masks, and checkpoint fixed while invalid XYZ values change.
+
+00:10.000 --> 00:15.000
+ProxFill preserves measured XYZ, copies one valid neighbor within the distance gate, and leaves distant holes at zero.
+
+00:15.000 --> 00:20.000
+The geometric insert is a labelled schematic. It explains why zero XYZ lands at the camera origin and why a local donor stays on the measured surface.
+
+00:20.000 --> 00:26.000
+On the same 41 by 19 window, p is 5.79 pixels from its donor and r is 8.59 pixels away.
+
+00:26.000 --> 00:32.000
+The paired frozen-model evaluation reports gains in Object-F and Boundary-F without retraining.
+
+00:32.000 --> 00:36.000
+The claim is bounded by the evaluated input conventions, image scale, materials, pipelines, and missingness regimes.

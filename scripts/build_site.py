@@ -23,7 +23,8 @@ def head(title, description, path="", schema=None):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{description}">
-<meta name="keywords" content="RGB-D, invalid-depth encoding, missing depth, organized XYZ point cloud, unseen object instance segmentation, depth corruption, ProxFill, local geometric support, frozen checkpoint, robustness evaluation, 3D perception, depth sensing, time-of-flight, LiDAR, structured light, 3D reconstruction input representation">
+<meta name="robots" content="index,follow,max-image-preview:large,max-video-preview:-1">
+<meta name="keywords" content="ProxFill, Invalid Depth Is Not Missing Depth, RGB-D, invalid depth encoding, missing depth robustness, organized XYZ point cloud, camera-origin sentinel, zero XYZ, nearest valid pixel, local geometric support, frozen checkpoint, frozen RGB-D segmentation, unseen object instance segmentation, depth corruption, structured missingness, depth completion, depth inpainting, 3D perception, point-cloud representation, sensor failure, active stereo, structured light, time-of-flight, ToF, LiDAR, 3D reconstruction input, OSD, OCID, HouseCat6D, UCN, MSMFormer, ClearGrasp, reproducible benchmarking, ICLR 2027, arXiv:2612.37311">
 <meta name="author" content="{AUTHORS}">
 <meta name="citation_title" content="Invalid Depth Is Not Missing Depth">
 <meta name="citation_author" content="Yucheng Xiao">
@@ -38,12 +39,17 @@ def head(title, description, path="", schema=None):
 <meta name="citation_arxiv_id" content="2612.37311">
 <meta name="citation_abstract_html_url" content="{ARXIV}">
 <link rel="canonical" href="{url}">
+<link rel="alternate" type="application/pdf" href="{PDF}">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="ProxFill">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{description}">
 <meta property="og:url" content="{url}">
 <meta property="og:image" content="{BASE}assets/example.png">
 <meta property="og:image:alt" content="RGB-D frames comparing published invalid-depth handling with ProxFill">
+<meta property="og:video" content="{BASE}assets/proxfill-demo.mp4">
+<meta property="og:video:type" content="video/mp4">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="{title}">
 <meta name="twitter:description" content="{description}">
@@ -81,15 +87,20 @@ article_schema = {
     "@context":"https://schema.org",
     "@graph":[
         {"@type":"ScholarlyArticle","@id":ARXIV,"name":"Invalid Depth Is Not Missing Depth",
-         "headline":"Invalid Depth Is Not Missing Depth","url":ARXIV,"sameAs":[ARXIV,PDF,OPENREVIEW],
+         "headline":"Invalid Depth Is Not Missing Depth","url":ARXIV,"sameAs":[ARXIV,PDF,OPENREVIEW,REPO],
          "datePublished":"2026-12-22","publicationStatus":"Accepted at ICLR 2027","award":"Accepted at ICLR 2027","isPartOf":{"@type":"PublicationIssue","name":"ICLR 2027"},"publisher":{"@type":"Organization","name":"International Conference on Learning Representations","url":"https://iclr.cc/"},
-         "author":[{"@type":"Person","name":x} for x in AUTHORS.replace(" and ",", ").split(", ") if x],
-         "keywords":["RGB-D","invalid depth","organized XYZ","unseen object instance segmentation","ProxFill"],
+         "mainEntityOfPage":BASE,"image":BASE+"assets/example.png",
+         "author":[{"@type":"Person","name":x} for x in ["Yucheng Xiao","Tinghe Zhang","Haojia Xiang","Shilei Chen","Jiaxing Li","Jiaheng Chen"]],
+         "keywords":["RGB-D","invalid depth","missing-depth robustness","organized XYZ","unseen object instance segmentation","ProxFill","depth completion","3D perception"],
          "abstract":"Common RGB-D pipelines encode invalid depth as XYZ=(0,0,0). ProxFill copies a nearby valid XYZ triplet within a distance gate and evaluates robustness under observed missing-depth patterns.",
          "codeRepository":REPO},
         {"@type":"SoftwareSourceCode","name":"ProxFill","codeRepository":REPO,"url":REPO,
          "programmingLanguage":"Python","runtimePlatform":"Python 3.10+","softwareVersion":"1.0.0",
-         "citation":ARXIV}
+         "citation":ARXIV},
+        {"@type":"VideoObject","name":"ProxFill case video: Invalid Depth Is Not Missing Depth",
+         "description":"A real OSD case video showing zero XYZ encoding, local donor selection, a labelled geometric schematic, and frozen-pipeline evidence.",
+         "thumbnailUrl":BASE+"assets/proxfill-demo-poster.png","contentUrl":BASE+"assets/proxfill-demo.mp4",
+         "uploadDate":"2026-12-27","duration":"PT36S","isPartOf":{"@type":"ScholarlyArticle","@id":ARXIV}}
     ]
 }
 
@@ -110,7 +121,7 @@ index = head("ProxFill | Invalid Depth Is Not Missing Depth",
 </section>
 
 <section class="section"><div class="wrap">
-<div class="section-header"><div><div class="eyebrow">Concrete case video</div><h2>Follow one OSD donor decision</h2></div><p>The video uses the actual OSD learn21 41 ? 19 window, compares zero encoding with tau=8 ProxFill, and then shows the frozen-UCN qualitative case. Captions are included.</p></div>
+<div class="section-header"><div><div class="eyebrow">Concrete case video</div><h2>Follow one OSD donor decision</h2></div><p>The video uses the actual OSD learn21 41×19 window, compares zero encoding with τ=8 ProxFill, and then shows the frozen-UCN qualitative case. Captions are included.</p></div>
 <video controls preload="metadata" poster="assets/proxfill-demo-poster.png">
 <source src="assets/proxfill-demo.mp4" type="video/mp4">
 <track kind="captions" srclang="en" src="assets/proxfill-demo.vtt" label="English" default>
@@ -138,6 +149,13 @@ Your browser does not support the video element. <a href="assets/proxfill-demo.m
 </ul>
 <a class="button" href="method.html">Read the method page</a></div>
 <div class="figure"><img src="assets/method.png" alt="Paper method figure showing zero encoding, ProxFill, nearest measured point, and depth along a row"><p class="caption">The paper's method figure. It shows the shared RGB input, frozen UCN, local donor selection, and out-of-gate behavior.</p></div>
+</div></section>
+
+<section class="section"><div class="wrap split">
+<div><div class="eyebrow">Geometric reading</div><h2>Zero XYZ becomes a point at the camera origin.</h2>
+<p>The schematic makes the post-acquisition representation explicit. A nearby measured donor stays on the observed surface when the pixel distance is within the gate. The panel is an explanatory model and is labelled as such.</p>
+<div class="note"><strong>Reported values.</strong> The OSD analysis uses <code>τ=8</code> pixels, with <code>d(p,q)=5.79</code> pixels and <code>d(r,q)=8.59</code> pixels in the illustrated window.</div></div>
+<div class="figure"><img src="assets/geometry-schematic.png" alt="Geometric schematic showing a camera-origin zero XYZ sentinel, a local measured donor, and the ProxFill distance gate"><p class="caption">Geometric schematic for reading the representation. It is an explanatory rendering, not a sensor scan.</p></div>
 </div></section>
 
 <section class="section"><div class="wrap">
