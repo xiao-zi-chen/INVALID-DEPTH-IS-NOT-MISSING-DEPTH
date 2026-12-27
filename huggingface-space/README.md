@@ -1,6 +1,6 @@
 ---
 title: ProxFill RGB-D Teaching Demo
-emoji: ??
+emoji: 🧭
 colorFrom: teal
 colorTo: blue
 sdk: static
